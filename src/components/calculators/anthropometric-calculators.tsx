@@ -15,6 +15,7 @@ import {
   mgKgHrToMlPerHr,
   type Sex,
 } from "@/lib/calculators";
+import { useLogRecent } from "@/lib/use-log-recent";
 
 function useNum(initial: number) {
   const [raw, setRaw] = React.useState(String(initial));
@@ -34,6 +35,7 @@ function ResultRow({ label, value, unit }: { label: string; value: number | stri
 }
 
 export function BmiIbwCalculator() {
+  useLogRecent("calculator", "bmi-ibw-lbw-abw");
   const weight = useNum(70);
   const height = useNum(170);
   const [sex, setSex] = React.useState<Sex>("male");
@@ -82,6 +84,7 @@ export function BmiIbwCalculator() {
 }
 
 export function WeightDoseCalculator() {
+  useLogRecent("calculator", "weight-dose");
   const dosePerKg = useNum(1);
   const weight = useNum(70);
   const result = weightBasedDoseMg(dosePerKg.value, weight.value);
@@ -110,6 +113,7 @@ export function WeightDoseCalculator() {
 }
 
 export function InfusionRateCalculator() {
+  useLogRecent("calculator", "infusion-rate");
   const [mode, setMode] = React.useState<"mcgKgMin" | "mgKgHr">("mcgKgMin");
   const dose = useNum(0.1);
   const weight = useNum(70);

@@ -17,16 +17,21 @@ import {
   Sun,
   Moon,
   Activity,
+  Stethoscope,
+  GitCompareArrows,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { SearchDialog } from "./search-dialog";
 import { InstallPrompt } from "./install-prompt";
+import { EmergencyButton } from "./emergency-button";
 
 const NAV_ITEMS = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
   { href: "/drugs", label: "Drug Handbook", icon: Pill },
   { href: "/calculators", label: "Calculators", icon: Calculator },
+  { href: "/case", label: "Case Mode", icon: Stethoscope },
+  { href: "/compare", label: "Compare", icon: GitCompareArrows },
   { href: "/airway", label: "Airway", icon: Wind },
   { href: "/crisis", label: "Crisis Management", icon: Siren },
   { href: "/checklists", label: "Protocols & Checklists", icon: ListChecks },
@@ -143,6 +148,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </nav>
 
       <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
+      <EmergencyButton />
     </div>
   );
 }

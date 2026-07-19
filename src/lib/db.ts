@@ -7,10 +7,12 @@ import type {
   Protocol,
   CrisisAlgorithm,
   Checklist,
+  CaseRecord,
+  SearchableKind,
 } from "./types";
 
 const DB_NAME = "ara-db"; // Anesthesia Resident Assistant
-const DB_VERSION = 1;
+const DB_VERSION = 2;
 
 interface AraDB extends DBSchema {
   favorites: { key: string; value: FavoriteRecord };
@@ -23,6 +25,10 @@ interface AraDB extends DBSchema {
   importedProtocols: { key: string; value: Protocol };
   importedCrisisAlgorithms: { key: string; value: CrisisAlgorithm };
   importedChecklists: { key: string; value: Checklist };
+  // Patient Case Mode plans.
+  cases: { key: string; value: CaseRecord; indexes: { "by-created": number } };
+  // Recently viewed drugs / calculators for the OT dashboard.
+  recent: { key: string; value: { id: string; kind: SearchableKind; refId: string; createdAt: number }; indexes: { "by-time": number } };
 }
 
 let dbPromise: Promise<IDBPDatabase<AraDB>> | null = null;
@@ -55,6 +61,14 @@ export function getDb() {
         }
         if (!db.objectStoreNames.contains("importedChecklists")) {
           db.createObjectStore("importedChecklists", { keyPath: "id" });
+        }
+        if (!db.objectStoreNames.contains("cases")) {
+          const store = db.createObjectStore("cases", { keyPath: "id" });
+          store.createIndex("by-created", "createdAt");
+        }
+        if (!db.objectStoreNames.contains("recent")) {
+          const store = db.createObjectStore("recent", { keyPath: "id" });
+          store.createIndex("by-time", "createdAt");
         }
       },
     });
@@ -147,4 +161,36 @@ export async function getImportedCrisisAlgorithms() {
 export async function getImportedChecklists() {
   const db = await getDb();
   return db.getAll("importedChecklists");
+}
+
+// -------- Patient Case Mode --------
+
+export async function saveCase(rec: CaseRecord) {
+  const db = await getDb();
+  await db.put("cases", rec);
+}
+
+export async function getCases(): Promise<CaseRecord[]> {
+  const db = await getDb();
+  const all = await db.getAllFromIndex("cases", "by-created");
+  return all.sort((a, b) => b.createdAt - a.createdAt).slice(0, 20);
+}
+
+export async function deleteCase(id: string) {
+  const db = await getDb();
+  await db.delete("cases", id);
+}
+
+// -------- Recent items (OT dashboard) --------
+
+export async function addRecent(kind: SearchableKind, refId: string) {
+  const db = await getDb();
+  const id = `${kind}:${refId}`;
+  await db.put("recent", { id, kind, refId, createdAt: Date.now() });
+}
+
+export async function getRecent(): Promise<Array<{ kind: SearchableKind; refId: string }>> {
+  const db = await getDb();
+  const all = await db.getAllFromIndex("recent", "by-time");
+  return all.sort((a, b) => b.createdAt - a.createdAt).slice(0, 12);
 }
