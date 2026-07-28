@@ -19,6 +19,8 @@ import {
   Activity,
   Stethoscope,
   GitCompareArrows,
+  HeartPulse,
+  Target,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -33,6 +35,8 @@ const NAV_ITEMS = [
   { href: "/case", label: "Case Mode", icon: Stethoscope },
   { href: "/compare", label: "Compare", icon: GitCompareArrows },
   { href: "/airway", label: "Airway", icon: Wind },
+  { href: "/icu", label: "ICU", icon: HeartPulse },
+  { href: "/regional", label: "Regional Anesthesia", icon: Target },
   { href: "/crisis", label: "Crisis Management", icon: Siren },
   { href: "/checklists", label: "Protocols & Checklists", icon: ListChecks },
   { href: "/notes", label: "Notes & Favorites", icon: NotebookPen },
@@ -40,13 +44,8 @@ const NAV_ITEMS = [
 ];
 
 // Bottom nav on mobile shows the 5 most load-bearing destinations.
-const MOBILE_NAV_ITEMS = [
-  NAV_ITEMS[0],
-  NAV_ITEMS[1],
-  NAV_ITEMS[2],
-  NAV_ITEMS[4],
-  NAV_ITEMS[7],
-];
+const MOBILE_NAV_HREFS = ["/", "/drugs", "/calculators", "/compare", "/checklists"];
+const MOBILE_NAV_ITEMS = MOBILE_NAV_HREFS.map((href) => NAV_ITEMS.find((item) => item.href === href)!);
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();

@@ -20,6 +20,20 @@ import {
   stopBangScore,
   childPughScore,
   meldScore,
+  sofaTotal,
+  qsofaScore,
+  predictedBodyWeightKg,
+  lungProtectiveTidalVolumeMl,
+  pfRatio,
+  ardsSeverityBerlin,
+  sfRatio,
+  oxygenationIndex,
+  drivingPressureCmH2O,
+  minuteVentilationLPerMin,
+  crrtEffluentRateMlPerHr,
+  norepinephrineEquivalentMcgKgMin,
+  localAnestheticMaxDoseMg,
+  localAnestheticDoseFromVolumeMg,
 } from "../lib/calculators";
 
 describe("anthropometric", () => {
@@ -163,5 +177,103 @@ describe("scoring systems", () => {
     const score = meldScore(2, 1.5, 1.5);
     const expected = Math.round(3.78 * Math.log(2) + 11.2 * Math.log(1.5) + 9.57 * Math.log(1.5) + 6.43);
     expect(score).toBe(expected);
+  });
+
+  it("computes SOFA total from pre-scored sub-scores", () => {
+    expect(
+      sofaTotal({ respiration: 2, coagulation: 1, liver: 0, cardiovascular: 3, cns: 1, renal: 2 })
+    ).toBe(9);
+    expect(
+      sofaTotal({ respiration: 0, coagulation: 0, liver: 0, cardiovascular: 0, cns: 0, renal: 0 })
+    ).toBe(0);
+    expect(
+      sofaTotal({ respiration: 4, coagulation: 4, liver: 4, cardiovascular: 4, cns: 4, renal: 4 })
+    ).toBe(24);
+  });
+
+  it("computes qSOFA score", () => {
+    expect(
+      qsofaScore({ respiratoryRateOver22: true, systolicBpUnder100: true, alteredMentation: false })
+    ).toBe(2);
+    expect(
+      qsofaScore({ respiratoryRateOver22: false, systolicBpUnder100: false, alteredMentation: false })
+    ).toBe(0);
+  });
+});
+
+describe("ICU / ventilation", () => {
+  it("computes predicted body weight matching Devine IBW", () => {
+    // 177.8cm male: 50 + 2.3*(70-60) = 73
+    expect(predictedBodyWeightKg(177.8, "male")).toBeCloseTo(73, 1);
+  });
+
+  it("computes lung-protective tidal volume at 6 mL/kg PBW", () => {
+    expect(lungProtectiveTidalVolumeMl(70, 6)).toBe(420);
+    expect(lungProtectiveTidalVolumeMl(70)).toBe(420); // default 6 mL/kg
+  });
+
+  it("computes P/F ratio and Berlin ARDS severity bands", () => {
+    expect(pfRatio(150, 0.5)).toBe(300);
+    expect(ardsSeverityBerlin(350)).toBe("Not ARDS by ratio");
+    expect(ardsSeverityBerlin(250, 8)).toBe("Mild");
+    expect(ardsSeverityBerlin(150, 8)).toBe("Moderate");
+    expect(ardsSeverityBerlin(80, 8)).toBe("Severe");
+    expect(ardsSeverityBerlin(250, 3)).toBe("Meets ratio, but PEEP <5 (Berlin criteria unmet)");
+  });
+
+  it("computes S/F ratio", () => {
+    expect(sfRatio(96, 0.4)).toBe(240);
+  });
+
+  it("computes Oxygenation Index", () => {
+    // (0.6 * 15 * 100) / 60 = 15
+    expect(oxygenationIndex(0.6, 15, 60)).toBeCloseTo(15, 5);
+  });
+
+  it("computes driving pressure", () => {
+    expect(drivingPressureCmH2O(24, 8)).toBe(16);
+  });
+
+  it("computes minute ventilation", () => {
+    // 420 mL * 14/min = 5.88 L/min
+    expect(minuteVentilationLPerMin(420, 14)).toBeCloseTo(5.88, 5);
+  });
+
+  it("computes CRRT effluent rate", () => {
+    expect(crrtEffluentRateMlPerHr(70, 25)).toBe(1750);
+    expect(crrtEffluentRateMlPerHr(70)).toBe(1750); // default 25 mL/kg/hr
+  });
+
+  it("computes norepinephrine-equivalent dose", () => {
+    const total = norepinephrineEquivalentMcgKgMin({
+      norepinephrineMcgKgMin: 0.1,
+      epinephrineMcgKgMin: 0.05,
+      dopamineMcgKgMin: 10,
+      phenylephrineMcgKgMin: 1,
+    });
+    // 0.1 + 0.05 + 10/100 + 1/10 = 0.1 + 0.05 + 0.1 + 0.1 = 0.35
+    expect(total).toBeCloseTo(0.35, 5);
+  });
+});
+
+describe("regional anesthesia", () => {
+  it("computes local anesthetic max dose per kg, respecting the absolute ceiling", () => {
+    // 70kg * 2 mg/kg plain bupivacaine = 140mg, under the 150mg absolute ceiling
+    expect(localAnestheticMaxDoseMg("bupivacaine", 70, false)).toBeCloseTo(140, 5);
+    // 100kg * 2 mg/kg = 200mg, but absolute ceiling caps it at 150mg
+    expect(localAnestheticMaxDoseMg("bupivacaine", 100, false)).toBe(150);
+    // 70kg * 7 mg/kg lidocaine with epi = 490mg, under the 500mg ceiling
+    expect(localAnestheticMaxDoseMg("lidocaine", 70, true)).toBeCloseTo(490, 5);
+    // 100kg * 7 mg/kg lidocaine with epi = 700mg, capped at 500mg absolute ceiling
+    expect(localAnestheticMaxDoseMg("lidocaine", 100, true)).toBe(500);
+    // 70kg * 3 mg/kg ropivacaine = 210mg, under the 250mg with-epi ceiling
+    expect(localAnestheticMaxDoseMg("ropivacaine", 70, true)).toBeCloseTo(210, 5);
+  });
+
+  it("computes planned dose from volume and concentration", () => {
+    // 20 mL of 0.5% bupivacaine = 20 * 5 mg/mL = 100mg
+    expect(localAnestheticDoseFromVolumeMg(20, 0.5)).toBe(100);
+    // 30 mL of 2% lidocaine = 30 * 20 mg/mL = 600mg
+    expect(localAnestheticDoseFromVolumeMg(30, 2)).toBe(600);
   });
 });

@@ -7,12 +7,13 @@ import type {
   Protocol,
   CrisisAlgorithm,
   Checklist,
+  RegionalBlock,
   CaseRecord,
   SearchableKind,
 } from "./types";
 
 const DB_NAME = "ara-db"; // Anesthesia Resident Assistant
-const DB_VERSION = 2;
+const DB_VERSION = 3;
 
 interface AraDB extends DBSchema {
   favorites: { key: string; value: FavoriteRecord };
@@ -25,6 +26,7 @@ interface AraDB extends DBSchema {
   importedProtocols: { key: string; value: Protocol };
   importedCrisisAlgorithms: { key: string; value: CrisisAlgorithm };
   importedChecklists: { key: string; value: Checklist };
+  importedRegionalBlocks: { key: string; value: RegionalBlock };
   // Patient Case Mode plans.
   cases: { key: string; value: CaseRecord; indexes: { "by-created": number } };
   // Recently viewed drugs / calculators for the OT dashboard.
@@ -61,6 +63,9 @@ export function getDb() {
         }
         if (!db.objectStoreNames.contains("importedChecklists")) {
           db.createObjectStore("importedChecklists", { keyPath: "id" });
+        }
+        if (!db.objectStoreNames.contains("importedRegionalBlocks")) {
+          db.createObjectStore("importedRegionalBlocks", { keyPath: "id" });
         }
         if (!db.objectStoreNames.contains("cases")) {
           const store = db.createObjectStore("cases", { keyPath: "id" });
@@ -133,16 +138,18 @@ export async function importGuidelineBundle(bundle: {
   protocols?: Protocol[];
   crisisAlgorithms?: CrisisAlgorithm[];
   checklists?: Checklist[];
+  regionalBlocks?: RegionalBlock[];
 }) {
   const db = await getDb();
   const tx = db.transaction(
-    ["importedDrugs", "importedProtocols", "importedCrisisAlgorithms", "importedChecklists"],
+    ["importedDrugs", "importedProtocols", "importedCrisisAlgorithms", "importedChecklists", "importedRegionalBlocks"],
     "readwrite"
   );
   for (const d of bundle.drugs ?? []) await tx.objectStore("importedDrugs").put(d);
   for (const p of bundle.protocols ?? []) await tx.objectStore("importedProtocols").put(p);
   for (const c of bundle.crisisAlgorithms ?? []) await tx.objectStore("importedCrisisAlgorithms").put(c);
   for (const c of bundle.checklists ?? []) await tx.objectStore("importedChecklists").put(c);
+  for (const r of bundle.regionalBlocks ?? []) await tx.objectStore("importedRegionalBlocks").put(r);
   await tx.done;
 }
 
@@ -161,6 +168,10 @@ export async function getImportedCrisisAlgorithms() {
 export async function getImportedChecklists() {
   const db = await getDb();
   return db.getAll("importedChecklists");
+}
+export async function getImportedRegionalBlocks() {
+  const db = await getDb();
+  return db.getAll("importedRegionalBlocks");
 }
 
 // -------- Patient Case Mode --------

@@ -15,6 +15,8 @@ import {
   childPughScore,
   meldScore,
   news2Total,
+  sofaTotal,
+  qsofaScore,
 } from "@/lib/calculators";
 
 function useNum(initial: number) {
@@ -363,6 +365,135 @@ export function News2Calculator() {
             <Badge variant={total >= 7 ? "critical" : total >= 5 ? "review" : "secondary"}>
               {total >= 7 ? "High risk" : total >= 5 ? "Medium risk" : "Low risk"}
             </Badge>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+const SOFA_OPTIONS = {
+  respiration: [
+    { label: "PaO2/FiO2 ≥ 400", points: 0 },
+    { label: "PaO2/FiO2 < 400", points: 1 },
+    { label: "PaO2/FiO2 < 300", points: 2 },
+    { label: "PaO2/FiO2 < 200, with respiratory support", points: 3 },
+    { label: "PaO2/FiO2 < 100, with respiratory support", points: 4 },
+  ],
+  coagulation: [
+    { label: "Platelets ≥ 150 ×10³/µL", points: 0 },
+    { label: "Platelets < 150", points: 1 },
+    { label: "Platelets < 100", points: 2 },
+    { label: "Platelets < 50", points: 3 },
+    { label: "Platelets < 20", points: 4 },
+  ],
+  liver: [
+    { label: "Bilirubin < 1.2 mg/dL", points: 0 },
+    { label: "Bilirubin 1.2–1.9 mg/dL", points: 1 },
+    { label: "Bilirubin 2.0–5.9 mg/dL", points: 2 },
+    { label: "Bilirubin 6.0–11.9 mg/dL", points: 3 },
+    { label: "Bilirubin > 12.0 mg/dL", points: 4 },
+  ],
+  cardiovascular: [
+    { label: "MAP ≥ 70 mmHg", points: 0 },
+    { label: "MAP < 70 mmHg", points: 1 },
+    { label: "Dopamine ≤ 5 or any-dose dobutamine", points: 2 },
+    { label: "Dopamine > 5, or epinephrine ≤ 0.1, or norepinephrine ≤ 0.1 (mcg/kg/min)", points: 3 },
+    { label: "Dopamine > 15, or epinephrine > 0.1, or norepinephrine > 0.1 (mcg/kg/min)", points: 4 },
+  ],
+  cns: [
+    { label: "GCS 15", points: 0 },
+    { label: "GCS 13–14", points: 1 },
+    { label: "GCS 10–12", points: 2 },
+    { label: "GCS 6–9", points: 3 },
+    { label: "GCS < 6", points: 4 },
+  ],
+  renal: [
+    { label: "Creatinine < 1.2 mg/dL", points: 0 },
+    { label: "Creatinine 1.2–1.9 mg/dL", points: 1 },
+    { label: "Creatinine 2.0–3.4 mg/dL", points: 2 },
+    { label: "Creatinine 3.5–4.9 mg/dL, or urine output < 500 mL/day", points: 3 },
+    { label: "Creatinine > 5.0 mg/dL, or urine output < 200 mL/day", points: 4 },
+  ],
+} as const;
+
+const SOFA_LABELS: Record<keyof typeof SOFA_OPTIONS, string> = {
+  respiration: "Respiration",
+  coagulation: "Coagulation",
+  liver: "Liver",
+  cardiovascular: "Cardiovascular",
+  cns: "CNS",
+  renal: "Renal",
+};
+
+export function SofaCalculator() {
+  const [sub, setSub] = React.useState<Record<keyof typeof SOFA_OPTIONS, number>>({
+    respiration: 0,
+    coagulation: 0,
+    liver: 0,
+    cardiovascular: 0,
+    cns: 0,
+    renal: 0,
+  });
+  const total = sofaTotal(sub);
+
+  return (
+    <Card id="sofa">
+      <CardHeader>
+        <CardTitle>SOFA score</CardTitle>
+        <CardDescription>
+          Sequential Organ Failure Assessment (Vincent et al. 1996). 6 organ systems, 0–4 points each, total 0–24.
+          Select the band that matches the patient&apos;s worst value in the assessment period for each system.
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-3">
+        {(Object.keys(SOFA_OPTIONS) as Array<keyof typeof SOFA_OPTIONS>).map((key) => (
+          <div key={key}>
+            <Label>{SOFA_LABELS[key]}</Label>
+            <Select value={String(sub[key])} onValueChange={(v) => setSub((s) => ({ ...s, [key]: Number(v) }))}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                {SOFA_OPTIONS[key].map((opt) => (
+                  <SelectItem key={opt.label} value={String(opt.points)}>{opt.points} — {opt.label}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        ))}
+        <div className="pt-2">
+          <ResultRow label="SOFA total" value={total} unit="/ 24" />
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+export function QsofaCalculator() {
+  const [criteria, setCriteria] = React.useState({
+    respiratoryRateOver22: false,
+    systolicBpUnder100: false,
+    alteredMentation: false,
+  });
+  const score = qsofaScore(criteria);
+  const set = (k: keyof typeof criteria) => (v: boolean) => setCriteria((c) => ({ ...c, [k]: v }));
+
+  return (
+    <Card id="qsofa">
+      <CardHeader>
+        <CardTitle>qSOFA</CardTitle>
+        <CardDescription>Bedside 3-criteria screen. ≥2 is associated with worse outcomes and should prompt full SOFA / sepsis workup — it is a screening flag, not a diagnosis.</CardDescription>
+      </CardHeader>
+      <CardContent className="space-y-1">
+        <ToggleRow label="Respiratory rate ≥ 22 /min" checked={criteria.respiratoryRateOver22} onChange={set("respiratoryRateOver22")} />
+        <ToggleRow label="Systolic BP ≤ 100 mmHg" checked={criteria.systolicBpUnder100} onChange={set("systolicBpUnder100")} />
+        <ToggleRow label="Altered mentation (GCS < 15)" checked={criteria.alteredMentation} onChange={set("alteredMentation")} />
+        <div className="pt-3">
+          <div className="flex items-center justify-between rounded-md bg-secondary/50 px-3 py-2">
+            <span className="text-sm text-muted-foreground">qSOFA score</span>
+            <div className="flex items-center gap-2">
+              <span className="clinical-value text-sm font-semibold">{score} / 3</span>
+              {score >= 2 && <Badge variant="critical">High risk — consider sepsis</Badge>}
+            </div>
           </div>
         </div>
       </CardContent>

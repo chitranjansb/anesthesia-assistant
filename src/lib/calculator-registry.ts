@@ -1,7 +1,7 @@
 export interface CalculatorMeta {
   id: string;
   title: string;
-  category: "Anthropometric & Dosing" | "Fluids" | "Hemodynamics & Labs" | "Airway" | "Risk Scores";
+  category: "Anthropometric & Dosing" | "Fluids" | "Hemodynamics & Labs" | "Airway" | "Risk Scores" | "ICU & Ventilation" | "Regional Anesthesia";
   description: string;
   implemented: boolean;
 }
@@ -28,7 +28,17 @@ export const CALCULATOR_REGISTRY: CalculatorMeta[] = [
   { id: "child-pugh", title: "Child-Pugh score", category: "Risk Scores", description: "Hepatic reserve grading A/B/C.", implemented: true },
   { id: "meld", title: "MELD score", category: "Risk Scores", description: "Original 3-variable MELD formula.", implemented: true },
   { id: "news2", title: "NEWS2 early warning score", category: "Risk Scores", description: "Totals pre-scored NEWS2 sub-scores.", implemented: true },
-  { id: "sofa", title: "SOFA score", category: "Risk Scores", description: "Sequential organ failure assessment.", implemented: false },
+  { id: "sofa", title: "SOFA score", category: "Risk Scores", description: "Sequential organ failure assessment — 6 organ systems, pre-scored 0–4 each.", implemented: true },
+  { id: "qsofa", title: "qSOFA", category: "Risk Scores", description: "Bedside 3-criteria quick SOFA screen for sepsis.", implemented: true },
   { id: "possum", title: "POSSUM", category: "Risk Scores", description: "Physiological & operative severity score — full point tables need verified source import before this is safe to compute.", implemented: false },
   { id: "asa-ps", title: "ASA Physical Status", category: "Risk Scores", description: "Reference descriptions for ASA I–VI classification.", implemented: true },
+  { id: "lung-protective-tv", title: "Lung-protective tidal volume", category: "ICU & Ventilation", description: "ARDSnet 6 mL/kg predicted body weight target (4–8 mL/kg range).", implemented: true },
+  { id: "pf-ratio", title: "PaO2/FiO2 ratio & ARDS severity", category: "ICU & Ventilation", description: "P/F ratio with Berlin-definition mild/moderate/severe banding.", implemented: true },
+  { id: "sf-ratio", title: "SpO2/FiO2 ratio", category: "ICU & Ventilation", description: "Non-invasive P/F surrogate when no ABG is available.", implemented: true },
+  { id: "oxygenation-index", title: "Oxygenation Index", category: "ICU & Ventilation", description: "FiO2 × mean airway pressure × 100 / PaO2 — used in peds/neonatal ICU and ECMO referral.", implemented: true },
+  { id: "driving-pressure", title: "Driving pressure", category: "ICU & Ventilation", description: "Plateau pressure − PEEP.", implemented: true },
+  { id: "minute-ventilation", title: "Minute ventilation", category: "ICU & Ventilation", description: "Tidal volume × respiratory rate.", implemented: true },
+  { id: "crrt-dose", title: "CRRT effluent dose", category: "ICU & Ventilation", description: "Required effluent flow rate for a target mL/kg/hr dose (KDIGO-referenced 20–25 range).", implemented: true },
+  { id: "norepi-equivalent", title: "Norepinephrine-equivalent dose", category: "ICU & Ventilation", description: "Rough comparative vasopressor-burden index across agents.", implemented: true },
+  { id: "la-max-dose", title: "Local anesthetic maximum dose", category: "Regional Anesthesia", description: "mg/kg ceiling (plain vs. with epinephrine) for lidocaine, bupivacaine, ropivacaine, checked against a planned volume/concentration.", implemented: true },
 ];

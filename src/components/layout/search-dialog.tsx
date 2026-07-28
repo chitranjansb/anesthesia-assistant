@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { useRouter } from "next/navigation";
-import { Search, Pill, FileText, Siren, ListChecks, Calculator, Wind } from "lucide-react";
+import { Search, Pill, FileText, Siren, ListChecks, Calculator, Wind, Target } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { buildSearchIndex, filterDocs } from "@/lib/search";
@@ -15,6 +15,7 @@ const KIND_ICON: Record<SearchableKind, typeof Pill> = {
   checklist: ListChecks,
   calculator: Calculator,
   airway: Wind,
+  "regional-block": Target,
 };
 
 export function SearchDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (v: boolean) => void }) {

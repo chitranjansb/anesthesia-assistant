@@ -156,5 +156,154 @@
       "evidenceLevel": "Expert consensus"
     },
     "verificationStatus": "needs-review"
+  },
+  {
+    "id": "lung-protective-ventilation",
+    "title": "Lung-Protective Ventilation (ARDSnet-style)",
+    "category": "ICU",
+    "summary": "Volume- or pressure-controlled ventilation targeting ~6 mL/kg predicted body weight (PBW), plateau pressure ≤30 cmH2O, and permissive hypercapnia, following the structure widely taught after the ARDSnet trial.",
+    "sections": [
+      {
+        "heading": "Core targets",
+        "body": "Tidal volume ~6 mL/kg PBW (range 4–8 mL/kg, titrated down if plateau pressure is high). Plateau pressure ≤30 cmH2O. PEEP set per a PEEP/FiO2 ladder (institution-specific tables vary — use your unit's adopted ARDSnet low- or high-PEEP table). Permissive hypercapnia is accepted (target pH ≥7.20) to protect the lung rather than normalize CO2."
+      },
+      {
+        "heading": "Why predicted body weight, not actual weight",
+        "body": "Lung size correlates with height and sex, not actual body weight — using actual weight in an obese or edematous patient markedly overestimates safe tidal volume and risks volutrauma. PBW uses the same height-based formula as Devine IBW (see Calculators → ICU & Vent)."
+      },
+      {
+        "heading": "Driving pressure",
+        "body": "Driving pressure (plateau − PEEP) has been associated with mortality independent of tidal volume in ARDS cohorts; a commonly taught target is driving pressure <15 cmH2O where achievable."
+      },
+      {
+        "heading": "Adjuncts for moderate–severe ARDS",
+        "body": "Prone positioning (typically ≥12–16h/day) for PaO2/FiO2 <150, conservative fluid strategy once shock is resolved, and neuromuscular blockade in early severe ARDS are commonly taught adjuncts — confirm current institutional/ ICU society guidance before applying."
+      }
+    ],
+    "flowchartDescription": "Confirm ARDS risk factor/onset → set lung-protective TV on PBW → titrate PEEP/FiO2 by ladder → check plateau pressure and driving pressure → if PaO2/FiO2 <150 despite optimization, escalate to proning / neuromuscular blockade / discuss ECMO referral per unit protocol.",
+    "source": {
+      "organization": "Seed placeholder",
+      "title": "Widely-taught ICU management structure (textbook-level), referencing Surviving Sepsis Campaign / KDIGO / ARDSnet concepts",
+      "year": 2024,
+      "evidenceLevel": "Not graded"
+    },
+    "verificationStatus": "unverified-ai-seed"
+  },
+  {
+    "id": "sbt-weaning",
+    "title": "Spontaneous Breathing Trial & Ventilator Weaning",
+    "category": "ICU",
+    "summary": "Daily readiness screening followed by a spontaneous breathing trial (SBT) is the widely-taught structure for identifying patients ready for extubation.",
+    "sections": [
+      {
+        "heading": "Readiness criteria (screen daily)",
+        "body": "Resolving underlying cause of respiratory failure, hemodynamically stable (minimal/no vasopressor), adequate oxygenation (e.g. PaO2/FiO2 >150–200 on PEEP ≤5–8 and FiO2 ≤0.4–0.5), able to initiate spontaneous breaths, adequate mentation, and no uncorrected severe metabolic derangement."
+      },
+      {
+        "heading": "Conducting the SBT",
+        "body": "30–120 minutes on low-level pressure support (e.g. PS 5–8 cmH2O) or a T-piece. Watch for tachypnea, desaturation, hemodynamic instability, worsening mental status, or signs of increased work of breathing (accessory muscle use, paradoxical breathing) — any of these fails the trial."
+      },
+      {
+        "heading": "Rapid Shallow Breathing Index (RSBI)",
+        "body": "RSBI = respiratory rate / tidal volume(L). RSBI <105 is a commonly cited (though imperfect) predictor of extubation success; use alongside overall clinical assessment, not in isolation."
+      },
+      {
+        "heading": "Before extubation",
+        "body": "Confirm airway patency (cuff-leak test if high risk), adequate cough/secretion clearance, and see the Extubation Readiness checklist (Protocols & Checklists) for the perioperative-style final check."
+      }
+    ],
+    "flowchartDescription": "Daily readiness screen → if criteria met, conduct SBT → pass → assess airway/cough → extubate with post-extubation monitoring plan. Fail → identify cause, resume ventilatory support, rescreen next day.",
+    "source": {
+      "organization": "Seed placeholder",
+      "title": "Widely-taught ICU management structure (textbook-level), referencing Surviving Sepsis Campaign / KDIGO / ARDSnet concepts",
+      "year": 2024,
+      "evidenceLevel": "Not graded"
+    },
+    "verificationStatus": "unverified-ai-seed"
+  },
+  {
+    "id": "vap-prevention-bundle",
+    "title": "Ventilator-Associated Pneumonia (VAP) Prevention Bundle",
+    "category": "ICU",
+    "summary": "A widely-taught bundle of low-cost interventions bundled together (structure resembling IHI/CDC-style VAP bundles) shown to reduce ventilator-associated pneumonia when applied consistently.",
+    "sections": [
+      {
+        "heading": "Core bundle elements",
+        "body": "Head-of-bed elevation 30–45°. Daily sedation interruption/assessment with paired SBT readiness screening. Daily oral care with chlorhexidine per unit protocol. Subglottic secretion drainage where the ETT allows it. Early mobilization where feasible. Peptic ulcer and DVT prophylaxis per unit protocol (not VAP-specific but usually bundled in ICU care checklists)."
+      },
+      {
+        "heading": "Why bundling matters",
+        "body": "No single element has large stand-alone effect; compliance with the full bundle, tracked and audited, is what is associated with reduced VAP rates in the literature this structure is drawn from."
+      }
+    ],
+    "source": {
+      "organization": "Seed placeholder",
+      "title": "Widely-taught ICU management structure (textbook-level), referencing Surviving Sepsis Campaign / KDIGO / ARDSnet concepts",
+      "year": 2024,
+      "evidenceLevel": "Not graded"
+    },
+    "verificationStatus": "unverified-ai-seed"
+  },
+  {
+    "id": "crrt-initiation",
+    "title": "Continuous Renal Replacement Therapy (CRRT) — Initiation Concepts",
+    "category": "ICU",
+    "summary": "General structure for indications, modality choice, dosing, and anticoagulation considerations when starting CRRT, following commonly taught KDIGO-referenced concepts.",
+    "sections": [
+      {
+        "heading": "Common indications",
+        "body": "Refractory volume overload, refractory hyperkalemia, severe metabolic acidosis, uremic complications (encephalopathy, pericarditis, bleeding), or certain drug/toxin removal — classically remembered by the mnemonic AEIOU (Acidosis, Electrolytes, Intoxication, Overload, Uremia). Confirm against your unit's adopted criteria."
+      },
+      {
+        "heading": "Modality choice",
+        "body": "CVVH (convection), CVVHD (diffusion), CVVHDF (both) are the common continuous modalities; choice is often institution- and availability-driven rather than based on strong outcome differences between modalities."
+      },
+      {
+        "heading": "Dosing",
+        "body": "Prescribed effluent dose commonly targeted at 20–25 mL/kg/hr (see CRRT effluent dose calculator, Calculators → ICU & Vent). Delivered dose typically runs lower than prescribed due to filter downtime — prescribe at the upper end of the target range."
+      },
+      {
+        "heading": "Anticoagulation",
+        "body": "Regional citrate anticoagulation is increasingly preferred where available (longer filter life, lower bleeding risk vs systemic heparin) but requires calcium monitoring protocols; systemic heparin or no anticoagulation are alternatives depending on bleeding risk and local practice."
+      }
+    ],
+    "source": {
+      "organization": "Seed placeholder",
+      "title": "Widely-taught ICU management structure (textbook-level), referencing Surviving Sepsis Campaign / KDIGO / ARDSnet concepts",
+      "year": 2024,
+      "evidenceLevel": "Not graded"
+    },
+    "verificationStatus": "unverified-ai-seed"
+  },
+  {
+    "id": "icu-sedation-analgesia",
+    "title": "ICU Sedation, Analgesia & Delirium Assessment",
+    "category": "ICU",
+    "summary": "Analgesia-first, lightest-effective-sedation approach with structured, validated scoring, following the widely-taught PAD(IM) framework (Pain, Agitation, Delirium ± Immobility/sleep).",
+    "sections": [
+      {
+        "heading": "Analgesia first",
+        "body": "Treat pain before adding sedatives — untreated pain is itself a common cause of agitation. Use a validated pain scale (e.g. CPOT for non-verbal patients) rather than vital-sign changes alone."
+      },
+      {
+        "heading": "RASS (Richmond Agitation-Sedation Scale)",
+        "body": "Range +4 (combative) to −5 (unarousable). A commonly taught default target for most ICU patients without a specific indication for deep sedation is RASS 0 to −2 (calm/lightly sedated) — daily sedation interruption/awakening trials are used to avoid over-sedation."
+      },
+      {
+        "heading": "CPOT (Critical-Care Pain Observation Tool)",
+        "body": "Observational pain scale (facial expression, body movements, muscle tension, ventilator compliance or vocalization) for patients unable to self-report pain; a commonly cited threshold is CPOT ≥3 suggesting significant pain."
+      },
+      {
+        "heading": "Delirium screening",
+        "body": "Daily delirium screening (e.g. CAM-ICU-style structured assessment) is a widely-taught component of this bundle; delirium is associated with worse outcomes and is often under-recognized, especially the hypoactive subtype."
+      }
+    ],
+    "source": {
+      "organization": "Seed placeholder",
+      "title": "Widely-taught ICU management structure (textbook-level), referencing Surviving Sepsis Campaign / KDIGO / ARDSnet concepts",
+      "year": 2024,
+      "evidenceLevel": "Not graded"
+    },
+    "verificationStatus": "unverified-ai-seed"
   }
 ]

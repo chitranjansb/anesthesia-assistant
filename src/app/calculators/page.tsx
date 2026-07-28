@@ -14,8 +14,21 @@ import {
   ChildPughCalculator,
   MeldCalculator,
   News2Calculator,
+  SofaCalculator,
+  QsofaCalculator,
   AsaPsReference,
 } from "@/components/calculators/risk-score-calculators";
+import {
+  LungProtectiveTvCalculator,
+  PfRatioCalculator,
+  SfRatioCalculator,
+  OxygenationIndexCalculator,
+  DrivingPressureCalculator,
+  MinuteVentilationCalculator,
+  CrrtDoseCalculator,
+  NorepiEquivalentCalculator,
+} from "@/components/calculators/icu-calculators";
+import { LaMaxDoseCalculator } from "@/components/calculators/regional-calculators";
 
 export default function CalculatorsPage() {
   return (
@@ -37,6 +50,8 @@ export default function CalculatorsPage() {
           <TabsTrigger value="labs">Hemodynamics & Labs</TabsTrigger>
           <TabsTrigger value="airway">Airway</TabsTrigger>
           <TabsTrigger value="risk">Risk Scores</TabsTrigger>
+          <TabsTrigger value="icu">ICU & Vent</TabsTrigger>
+          <TabsTrigger value="regional">Regional</TabsTrigger>
         </TabsList>
 
         <TabsContent value="dosing" className="space-y-4">
@@ -73,7 +88,24 @@ export default function CalculatorsPage() {
           <ChildPughCalculator />
           <MeldCalculator />
           <News2Calculator />
+          <SofaCalculator />
+          <QsofaCalculator />
           <AsaPsReference />
+        </TabsContent>
+
+        <TabsContent value="icu" className="space-y-4">
+          <LungProtectiveTvCalculator />
+          <PfRatioCalculator />
+          <SfRatioCalculator />
+          <OxygenationIndexCalculator />
+          <DrivingPressureCalculator />
+          <MinuteVentilationCalculator />
+          <CrrtDoseCalculator />
+          <NorepiEquivalentCalculator />
+        </TabsContent>
+
+        <TabsContent value="regional" className="space-y-4">
+          <LaMaxDoseCalculator />
         </TabsContent>
       </Tabs>
     </div>

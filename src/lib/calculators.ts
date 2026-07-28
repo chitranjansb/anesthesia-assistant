@@ -317,3 +317,165 @@ export function news2Total(subScores: {
 }): number {
   return Object.values(subScores).reduce((a, b) => a + b, 0);
 }
+
+/**
+ * SOFA (Sequential Organ Failure Assessment) — Vincent et al. 1996.
+ * Totals 6 pre-scored organ sub-scores (0–4 each, range 0–24), the same
+ * "select the point value" approach used for Child-Pugh above — the
+ * underlying threshold tables (PaO2/FiO2, platelets, bilirubin, MAP/
+ * vasopressor dose, GCS, creatinine/urine output) are shown to the user
+ * directly in the SOFA component rather than re-derived here, since the
+ * cardiovascular sub-score in particular depends on vasopressor *dose*
+ * bands that are best selected explicitly.
+ */
+export function sofaTotal(subScores: {
+  respiration: number; // 0–4, PaO2/FiO2
+  coagulation: number; // 0–4, platelets
+  liver: number; // 0–4, bilirubin
+  cardiovascular: number; // 0–4, MAP / vasopressor dose
+  cns: number; // 0–4, GCS
+  renal: number; // 0–4, creatinine / urine output
+}): number {
+  return Object.values(subScores).reduce((a, b) => a + b, 0);
+}
+
+/**
+ * qSOFA (quick SOFA) — bedside screen, 3 criteria, 1 point each (0–3):
+ * respiratory rate ≥22/min, systolic BP ≤100 mmHg, altered mentation (GCS <15).
+ * ≥2 is associated with worse outcomes and should prompt full SOFA / sepsis workup.
+ */
+export function qsofaScore(criteria: {
+  respiratoryRateOver22: boolean;
+  systolicBpUnder100: boolean;
+  alteredMentation: boolean;
+}): number {
+  return Object.values(criteria).filter(Boolean).length;
+}
+
+// ---------- ICU / ventilation ----------
+
+/**
+ * Lung-protective tidal volume — ARDSnet target of ~6 mL/kg predicted body
+ * weight (range commonly taught 4–8 mL/kg), calculated on PBW, NOT actual
+ * body weight. PBW uses the same height-based formula as Devine IBW.
+ */
+export function predictedBodyWeightKg(heightCm: number, sex: Sex): number {
+  return idealBodyWeight(heightCm, sex);
+}
+
+export function lungProtectiveTidalVolumeMl(pbwKg: number, mlPerKg: number = 6): number {
+  return pbwKg * mlPerKg;
+}
+
+/**
+ * PaO2/FiO2 (P/F) ratio and Berlin-definition ARDS severity band (2012).
+ * FiO2 given as a fraction (0.21–1.0). PEEP/CPAP ≥5 cmH2O is a formal
+ * requirement of the Berlin definition — if peepCmH2O is provided and <5,
+ * the severity label is not applied even though the ratio is still shown.
+ */
+export function pfRatio(paO2: number, fiO2: number): number {
+  return paO2 / fiO2;
+}
+
+export function ardsSeverityBerlin(
+  ratio: number,
+  peepCmH2O?: number
+): "Not ARDS by ratio" | "Mild" | "Moderate" | "Severe" | "Meets ratio, but PEEP <5 (Berlin criteria unmet)" {
+  if (peepCmH2O !== undefined && peepCmH2O < 5 && ratio <= 300) {
+    return "Meets ratio, but PEEP <5 (Berlin criteria unmet)";
+  }
+  if (ratio > 300) return "Not ARDS by ratio";
+  if (ratio > 200) return "Mild";
+  if (ratio > 100) return "Moderate";
+  return "Severe";
+}
+
+/** SpO2/FiO2 (S/F) ratio — non-invasive surrogate for P/F when no ABG is available (Rice et al. 2007). */
+export function sfRatio(spo2Percent: number, fiO2: number): number {
+  return spo2Percent / fiO2;
+}
+
+/**
+ * Oxygenation Index = (FiO2 × mean airway pressure(cmH2O) × 100) / PaO2(mmHg).
+ * Widely used in pediatric/neonatal ICU and as an ECMO-referral trigger.
+ */
+export function oxygenationIndex(fiO2: number, meanAirwayPressureCmH2O: number, paO2: number): number {
+  return (fiO2 * meanAirwayPressureCmH2O * 100) / paO2;
+}
+
+/** Driving pressure = plateau pressure − PEEP (cmH2O). Associated with mortality in ARDS independent of tidal volume. */
+export function drivingPressureCmH2O(plateauPressure: number, peep: number): number {
+  return plateauPressure - peep;
+}
+
+/** Minute ventilation (L/min) = tidal volume (mL) × respiratory rate (/min) / 1000. */
+export function minuteVentilationLPerMin(tidalVolumeMl: number, respiratoryRate: number): number {
+  return (tidalVolumeMl * respiratoryRate) / 1000;
+}
+
+/**
+ * CRRT prescribed effluent dose — required effluent flow rate for a target
+ * dose (KDIGO-referenced teaching range 20–25 mL/kg/hr). Note the commonly
+ * cited caveat: delivered dose typically runs ~20–25% below the prescribed
+ * dose because of filter downtime, so prescribing at the upper end of the
+ * target range is standard practice.
+ */
+export function crrtEffluentRateMlPerHr(weightKg: number, doseMlPerKgPerHr: number = 25): number {
+  return weightKg * doseMlPerKgPerHr;
+}
+
+/**
+ * Norepinephrine-equivalent dose — a commonly used (but source-variable)
+ * way to compare total vasopressor burden. This implementation uses the
+ * frequently taught conversion set: NE 1:1, epinephrine 1:1, dopamine ÷100,
+ * phenylephrine ÷10 (all in mcg/kg/min). Vasopressin is deliberately
+ * excluded — it's usually run at a fixed dose and published conversion
+ * factors for it vary considerably between studies, so folding it in here
+ * would overstate precision. Treat the result as a rough comparative index,
+ * not a validated clinical score.
+ */
+export function norepinephrineEquivalentMcgKgMin(doses: {
+  norepinephrineMcgKgMin?: number;
+  epinephrineMcgKgMin?: number;
+  dopamineMcgKgMin?: number;
+  phenylephrineMcgKgMin?: number;
+}): number {
+  const ne = doses.norepinephrineMcgKgMin ?? 0;
+  const epi = doses.epinephrineMcgKgMin ?? 0;
+  const dopa = (doses.dopamineMcgKgMin ?? 0) / 100;
+  const phenyl = (doses.phenylephrineMcgKgMin ?? 0) / 10;
+  return ne + epi + dopa + phenyl;
+}
+
+// ---------- Regional anesthesia ----------
+
+export type LocalAnesthetic = "lidocaine" | "bupivacaine" | "ropivacaine";
+
+/**
+ * Commonly-taught maximum local anesthetic doses (mg/kg) and a commonly-cited
+ * absolute adult ceiling, plain vs. with epinephrine. These figures are widely
+ * taught teaching ranges (e.g. Miller's Anesthesia-style tables) and DO vary
+ * between sources/institutions — treat as an approximate safety guardrail,
+ * not a substitute for your institution's adopted reference.
+ */
+export const LOCAL_ANESTHETIC_MAX_DOSES: Record<
+  LocalAnesthetic,
+  { plainMgPerKg: number; withEpiMgPerKg: number; plainAbsoluteMaxMg: number; withEpiAbsoluteMaxMg: number }
+> = {
+  lidocaine: { plainMgPerKg: 4.5, withEpiMgPerKg: 7, plainAbsoluteMaxMg: 300, withEpiAbsoluteMaxMg: 500 },
+  bupivacaine: { plainMgPerKg: 2, withEpiMgPerKg: 2.5, plainAbsoluteMaxMg: 150, withEpiAbsoluteMaxMg: 175 },
+  ropivacaine: { plainMgPerKg: 3, withEpiMgPerKg: 3, plainAbsoluteMaxMg: 200, withEpiAbsoluteMaxMg: 250 },
+};
+
+export function localAnestheticMaxDoseMg(drug: LocalAnesthetic, weightKg: number, withEpinephrine: boolean): number {
+  const table = LOCAL_ANESTHETIC_MAX_DOSES[drug];
+  const perKgMax = weightKg * (withEpinephrine ? table.withEpiMgPerKg : table.plainMgPerKg);
+  const absoluteMax = withEpinephrine ? table.withEpiAbsoluteMaxMg : table.plainAbsoluteMaxMg;
+  return Math.min(perKgMax, absoluteMax);
+}
+
+/** Total planned dose (mg) from a volume (mL) at a given percentage concentration (e.g. 0.5% = 5 mg/mL). */
+export function localAnestheticDoseFromVolumeMg(volumeMl: number, percentConcentration: number): number {
+  const mgPerMl = percentConcentration * 10; // 1% = 10 mg/mL
+  return volumeMl * mgPerMl;
+}

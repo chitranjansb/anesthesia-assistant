@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Plus, Trash2, Star, Pill, FileText, Siren, ListChecks, Calculator, Wind } from "lucide-react";
+import { Plus, Trash2, Star, Pill, FileText, Siren, ListChecks, Calculator, Wind, Target } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -17,6 +17,7 @@ const KIND_ICON: Record<SearchableKind, typeof Pill> = {
   checklist: ListChecks,
   calculator: Calculator,
   airway: Wind,
+  "regional-block": Target,
 };
 
 const KIND_HREF: Record<SearchableKind, (id: string) => string> = {
@@ -26,6 +27,7 @@ const KIND_HREF: Record<SearchableKind, (id: string) => string> = {
   checklist: (id) => `/checklists#${id}`,
   calculator: (id) => `/calculators#${id}`,
   airway: (id) => `/airway#${id}`,
+  "regional-block": (id) => `/regional#${id}`,
 };
 
 export default function NotesPage() {

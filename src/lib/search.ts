@@ -1,5 +1,5 @@
 import type { SearchDoc } from "./types";
-import { getAllDrugs, getAllProtocols, getAllCrisisAlgorithms, getAllChecklists } from "./data";
+import { getAllDrugs, getAllProtocols, getAllCrisisAlgorithms, getAllChecklists, getAllRegionalBlocks } from "./data";
 import { CALCULATOR_REGISTRY } from "./calculator-registry";
 
 // Lay-term → clinical keyword synonyms. Lets residents search "shock",
@@ -41,7 +41,7 @@ const SYNONYMS: Record<string, string[]> = {
   paralysis: ["neuromuscular", "rocuronium", "succinylcholine", "vecuronium", "rsi"],
   rsi: ["rapid sequence", "paralysis", "rocuronium", "succinylcholine", "induction"],
   induction: ["rsi", "propofol", "ketamine", "etomidate", "thiopental"],
-  sedation: ["dexmedetomidine", "midazolam", "propofol"],
+  sedation: ["dexmedetomidine", "midazolam", "propofol", "rass", "icu"],
   local: ["regional", "lidocaine", "bupivacaine", "ropivacaine", "last"],
   regional: ["local", "block", "lidocaine", "bupivacaine", "ropivacaine"],
   last: ["local", "lipid", "lidocaine", "toxicity", "crisis"],
@@ -58,14 +58,26 @@ const SYNONYMS: Record<string, string[]> = {
   fluid: ["maintenance", "deficit", "bolus", "crystalloid"],
   weight: ["ibw", "lbw", "bmi", "dose"],
   dose: ["weight", "mg/kg", "infusion", "calculator"],
+  sepsis: ["septic", "shock", "sofa", "qsofa", "lactate", "vasopressor", "icu"],
+  septic: ["sepsis", "shock", "sofa", "icu"],
+  ventilator: ["vent", "icu", "ards", "pressure", "tidal volume", "peep"],
+  ards: ["ventilator", "lung-protective", "tidal volume", "pf ratio", "icu"],
+  icu: ["ventilator", "sepsis", "crrt", "sedation", "rass"],
+  dialysis: ["renal", "crrt", "rrt", "ckd"],
+  crrt: ["dialysis", "renal", "rrt", "icu"],
+  block: ["regional", "nerve block", "plexus", "neuraxial"],
+  neuraxial: ["spinal", "epidural", "block"],
+  spinal: ["neuraxial", "subarachnoid", "block"],
+  epidural: ["neuraxial", "labour", "labor", "block"],
 };
 
 export async function buildSearchIndex(): Promise<SearchDoc[]> {
-  const [drugs, protocols, crisis, checklists] = await Promise.all([
+  const [drugs, protocols, crisis, checklists, regionalBlocks] = await Promise.all([
     getAllDrugs(),
     getAllProtocols(),
     getAllCrisisAlgorithms(),
     getAllChecklists(),
+    getAllRegionalBlocks(),
   ]);
 
   const docs: SearchDoc[] = [];
@@ -129,6 +141,20 @@ export async function buildSearchIndex(): Promise<SearchDoc[]> {
     });
   }
 
+  for (const rb of regionalBlocks) {
+    const keywords = Array.from(
+      new Set([rb.name, rb.category, rb.targetNervesOrPlane, ...rb.commonIndications])
+    ).filter(Boolean);
+    docs.push({
+      kind: "regional-block",
+      id: rb.id,
+      title: rb.name,
+      subtitle: rb.category,
+      keywords,
+      href: `/regional#${rb.id}`,
+    });
+  }
+
   for (const calc of CALCULATOR_REGISTRY) {
     docs.push({
       kind: "calculator",
@@ -142,7 +168,9 @@ export async function buildSearchIndex(): Promise<SearchDoc[]> {
 
   docs.push(
     { kind: "airway", id: "mallampati", title: "Mallampati classification", subtitle: "Airway assessment", keywords: ["mallampati", "airway", "difficult", "assessment"], href: "/airway#mallampati" },
-    { kind: "airway", id: "lemon", title: "LEMON assessment", subtitle: "Difficult airway prediction", keywords: ["lemon", "difficult", "airway", "prediction"], href: "/airway#lemon" }
+    { kind: "airway", id: "lemon", title: "LEMON assessment", subtitle: "Difficult airway prediction", keywords: ["lemon", "difficult", "airway", "prediction"], href: "/airway#lemon" },
+    { kind: "airway", id: "rass", title: "RASS scale", subtitle: "Sedation assessment", keywords: ["rass", "sedation", "agitation", "icu", "richmond"], href: "/icu#rass" },
+    { kind: "airway", id: "vent-modes", title: "Ventilator modes reference", subtitle: "ICU / ventilation", keywords: ["ventilator", "modes", "vcv", "pcv", "prvc", "simv", "psv", "cpap", "icu"], href: "/icu#vent-modes" }
   );
 
   return docs;

@@ -1,8 +1,9 @@
 # Anesthesia Resident Assistant
 
 An offline-first Progressive Web App (PWA) for anaesthesia residents: a drug handbook,
-clinical calculators, crisis-management algorithms, and a protocol/checklist library —
-built to work with no signal in the OT complex and to install like a native app.
+clinical calculators, an ICU module (ventilation, sepsis, RRT, sedation scoring), a
+regional anesthesia block library, crisis-management algorithms, and a protocol/checklist
+library — built to work with no signal in the OT complex and to install like a native app.
 
 > **For educational and clinical reference only. Clinical decisions remain the
 > responsibility of the treating physician.** See [DATA_VERIFICATION.md](./DATA_VERIFICATION.md)
@@ -42,7 +43,7 @@ src/
                           # source citation, protocol/checklist renderers, vitals-trace motif
     drugs/, crisis/, calculators/   # Module-specific components
   data/                 # Bundled seed JSON — drugs.json, protocols.json,
-                          # crisis-algorithms.json, checklists.json
+                          # crisis-algorithms.json, checklists.json, regional-blocks.json
   lib/
     types.ts             # The data schema — read this first
     calculators.ts        # Every formula, each with its formula/source in a comment
@@ -77,7 +78,8 @@ Settings → **Guideline data import** accepts a JSON file shaped like:
   "drugs": [ /* Drug[] — see src/lib/types.ts */ ],
   "protocols": [ /* Protocol[] */ ],
   "crisisAlgorithms": [ /* CrisisAlgorithm[] */ ],
-  "checklists": [ /* Checklist[] */ ]
+  "checklists": [ /* Checklist[] */ ],
+  "regionalBlocks": [ /* RegionalBlock[] */ ]
 }
 ```
 
@@ -94,23 +96,51 @@ BMI/IBW/LBW/ABW, weight-based dosing math, mcg/kg/min ↔ mL/hr conversion, 4-2-
 maintenance fluids, Parkland formula, MAP, anion gap, corrected sodium/calcium, A-a
 gradient, estimated blood volume/allowable blood loss, pediatric ETT sizing (Cole's
 formula) and depth estimates, LMA sizing chart, GCS, Apfel, RCRI (Lee index),
-STOP-BANG, Child-Pugh, MELD, NEWS2, ASA-PS reference.
+STOP-BANG, Child-Pugh, MELD, NEWS2, **SOFA** (6 organ systems, pre-scored sub-scores —
+same "select the band" approach as Child-Pugh, since the cardiovascular sub-score
+depends on vasopressor-dose bands best chosen explicitly rather than re-derived),
+**qSOFA**, ASA-PS reference.
+
+**ICU & Ventilation module** (`/icu`, plus a matching "ICU & Vent" tab in Calculators):
+lung-protective tidal volume (ARDSnet, on predicted body weight), PaO2/FiO2 ratio with
+Berlin-definition ARDS severity banding, SpO2/FiO2 non-invasive surrogate, Oxygenation
+Index, driving pressure, minute ventilation, CRRT effluent dose, and a norepinephrine-
+equivalent vasopressor-burden index (explicitly flagged as a rough comparative tool —
+conversion factors, especially for vasopressin, vary between published sources). The
+`/icu` page also bundles a septic-shock resuscitation crisis algorithm, a DOPES-style
+ventilator-high-pressure troubleshooting algorithm, the Sepsis Hour-1 bundle checklist,
+lung-protective/weaning/VAP-prevention/CRRT-initiation/sedation protocol summaries, a
+daily-rounds (FASTHUG-MAIDENS) checklist, and RASS + ventilator-mode quick-reference
+tables — all seeded `unverified-ai-seed`/`needs-review` like the rest of the dataset.
+
+**Regional Anesthesia module** (`/regional`, plus a "Regional" tab in Calculators):
+12 blocks across upper limb (interscalene, supraclavicular, infraclavicular, axillary),
+lower limb (femoral, adductor canal, popliteal sciatic), trunk/abdominal wall (TAP,
+erector spinae plane, rectus sheath), and neuraxial (spinal, epidural) — each with
+indications, positioning, landmark technique, a plain-language ultrasound/sonoanatomy
+description, needle approach, taught LA volume range, onset, complications,
+contraindications, and pearls. A local anesthetic maximum-dose calculator (lidocaine/
+bupivacaine/ropivacaine, plain vs. with epinephrine, checked against a planned volume +
+concentration) sits at the top of the page next to a direct link to the existing LAST
+(Local Anaesthetic Systemic Toxicity) crisis algorithm. **Sonoanatomy images/video are
+explicitly not included** — see Known Limitations.
 
 **Deliberately not implemented** rather than guessed:
-- **SOFA** and **POSSUM** — both have enough edge-case-dependent point tables (SOFA's
-  vasopressor-dose thresholds, POSSUM's full physiological/operative severity tables)
-  that reproducing them from memory risked silent scoring errors. The registry entry
-  exists (`src/lib/calculator-registry.ts`) with `implemented: false` so it's visible as
-  a known gap rather than hidden.
+- **POSSUM** — its full physiological/operative severity point tables have enough
+  edge-case-dependent scoring rules that reproducing them from memory risked silent
+  scoring errors. The registry entry exists (`src/lib/calculator-registry.ts`) with
+  `implemented: false` so it's visible as a known gap rather than hidden. (SOFA, its
+  former stub-mate, is now implemented — see above.)
 - **The full "every commonly used anaesthesia drug" handbook.** The seed set covers
-  ~7 core drugs as a working example of the schema. Expanding this responsibly means
+  ~20 core drugs as a working example of the schema. Expanding this responsibly means
   transcribing real ISA/product-insert data with a clinician reviewer, not generating
   more entries from a language model — see the import pathway above.
-- **Full ISA/AHA-sourced crisis algorithms and protocols.** The bundled ones follow
-  widely-taught structure (e.g. ACLS-style arrest sequencing, MHAUS-style MH response)
-  but are flagged `unverified-ai-seed` and need to be checked against your actual
-  adopted guideline documents, particularly around drug reconstitution/dosing specifics
-  (e.g. dantrolene) that vary by product and cart.
+- **Full ISA/AHA-sourced crisis algorithms and protocols.** The bundled ones (including
+  the new ICU set) follow widely-taught structure (e.g. ACLS-style arrest sequencing,
+  MHAUS-style MH response, Surviving Sepsis Campaign-style Hour-1 bundle, DOPES vent
+  troubleshooting) but are flagged `unverified-ai-seed` and need to be checked against
+  your actual adopted guideline documents, particularly around drug reconstitution/
+  dosing specifics (e.g. dantrolene) that vary by product and cart.
 
 ## PWA / offline behavior
 
@@ -133,9 +163,21 @@ it into the UI — that's what catches a transposed coefficient before a residen
 ## Known limitations of this build
 
 - No authentication/multi-user sync — by design, for an offline-first single-device tool.
-- Video/sonoanatomy placeholders for the Regional Anesthesia module described in the
-  original brief were out of scope for this pass; the data schema (`Protocol`) has room
-  for them (`flowchartDescription`, `sections`) if you want to extend it.
-- ICU module (ventilator settings, sepsis bundles, RRT) and full Regional Anesthesia
-  block library are not yet built — the same JSON-schema/import pattern used for drugs
-  and crisis algorithms extends cleanly to them; that's the recommended next slice.
+- The **ICU module** (ventilator settings/calculators, sepsis bundle + crisis algorithm,
+  RRT dosing, sedation/delirium reference) is now built at `/icu` — see above. It is
+  seed content like the rest of the app (`unverified-ai-seed`/`needs-review`) and still
+  needs clinician review against your institution's adopted sources before real use.
+- The **Regional anesthesia block library** is now built at `/regional` — see above. It
+  is text-description-only: **no images or video**. Sonoanatomy is genuinely hard to
+  convey safely in text (a wrong verbal description of "where the nerve sits relative to
+  the artery" is arguably more dangerous than no description at all if someone tries to
+  use it as a substitute for real ultrasound training), so treat the `ultrasoundApproach`
+  field as orientation/revision material for someone who has already been taught the
+  scan, not as a how-to-find-it guide. Adding real sonoanatomy images/video is the
+  natural next extension — the `RegionalBlock` type has room for an `imageUrl`/media
+  field if you want to add it, ideally sourced from a licensed atlas or your own
+  captured/anonymized clips rather than generated.
+- **POSSUM** remains an intentional stub (see above) pending a verified source import.
+- The full "every commonly used anaesthesia drug" handbook (currently ~20 core drugs)
+  and full ISA/AHA-sourced (rather than seeded) protocols/crisis algorithms are still
+  the biggest remaining gaps for real clinical use — see the import pathway above.

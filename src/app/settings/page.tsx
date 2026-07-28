@@ -34,15 +34,16 @@ export default function SettingsPage() {
         protocols: Array.isArray(json.protocols) ? json.protocols.length : 0,
         crisisAlgorithms: Array.isArray(json.crisisAlgorithms) ? json.crisisAlgorithms.length : 0,
         checklists: Array.isArray(json.checklists) ? json.checklists.length : 0,
+        regionalBlocks: Array.isArray(json.regionalBlocks) ? json.regionalBlocks.length : 0,
       };
       if (Object.values(counts).every((c) => c === 0)) {
-        setImportStatus({ ok: false, message: "No recognised keys found (expected drugs / protocols / crisisAlgorithms / checklists arrays)." });
+        setImportStatus({ ok: false, message: "No recognised keys found (expected drugs / protocols / crisisAlgorithms / checklists / regionalBlocks arrays)." });
         return;
       }
       await importGuidelineBundle(json);
       setImportStatus({
         ok: true,
-        message: `Imported ${counts.drugs} drugs, ${counts.protocols} protocols, ${counts.crisisAlgorithms} crisis algorithms, ${counts.checklists} checklists. Reload any open page to see the update.`,
+        message: `Imported ${counts.drugs} drugs, ${counts.protocols} protocols, ${counts.crisisAlgorithms} crisis algorithms, ${counts.checklists} checklists, ${counts.regionalBlocks} regional blocks. Reload any open page to see the update.`,
       });
     } catch (err) {
       setImportStatus({ ok: false, message: `Could not import file: ${err instanceof Error ? err.message : "invalid JSON"}` });

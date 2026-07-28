@@ -2,12 +2,14 @@ import drugsSeed from "@/data/drugs.json";
 import protocolsSeed from "@/data/protocols.json";
 import crisisSeed from "@/data/crisis-algorithms.json";
 import checklistsSeed from "@/data/checklists.json";
-import type { Drug, Protocol, CrisisAlgorithm, Checklist } from "./types";
+import regionalBlocksSeed from "@/data/regional-blocks.json";
+import type { Drug, Protocol, CrisisAlgorithm, Checklist, RegionalBlock } from "./types";
 import {
   getImportedDrugs,
   getImportedProtocols,
   getImportedCrisisAlgorithms,
   getImportedChecklists,
+  getImportedRegionalBlocks,
 } from "./db";
 
 function mergeById<T extends { id: string }>(seed: T[], imported: T[]): T[] {
@@ -51,6 +53,16 @@ export async function getAllChecklists(): Promise<Checklist[]> {
   if (typeof window === "undefined") return seed;
   try {
     return mergeById(seed, await getImportedChecklists());
+  } catch {
+    return seed;
+  }
+}
+
+export async function getAllRegionalBlocks(): Promise<RegionalBlock[]> {
+  const seed = regionalBlocksSeed as RegionalBlock[];
+  if (typeof window === "undefined") return seed;
+  try {
+    return mergeById(seed, await getImportedRegionalBlocks());
   } catch {
     return seed;
   }

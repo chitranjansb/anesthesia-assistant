@@ -152,7 +152,35 @@ export interface Checklist {
   verificationStatus: VerificationStatus;
 }
 
-export type SearchableKind = "drug" | "protocol" | "crisis" | "checklist" | "calculator" | "airway";
+// -------- Regional anesthesia block library --------
+
+export type RegionalBlockCategory =
+  | "Upper limb"
+  | "Lower limb"
+  | "Trunk & abdominal wall"
+  | "Neuraxial"
+  | "Head & neck";
+
+export interface RegionalBlock {
+  id: string;
+  name: string;
+  category: RegionalBlockCategory;
+  targetNervesOrPlane: string; // e.g. "Brachial plexus, trunks"
+  commonIndications: string[];
+  patientPosition: string;
+  landmarkTechnique?: string; // plain-language landmark description (no image)
+  ultrasoundApproach?: string; // plain-language sonoanatomy description (no image/video)
+  needleApproach?: string;
+  localAnestheticVolume: string; // e.g. "20–30 mL" — a taught range, not a prescription
+  onsetTime?: string;
+  keyComplications: string[];
+  contraindications: string[];
+  pearls: string[];
+  source: SourceRef;
+  verificationStatus: VerificationStatus;
+}
+
+export type SearchableKind = "drug" | "protocol" | "crisis" | "checklist" | "calculator" | "airway" | "regional-block";
 
 export interface SearchDoc {
   kind: SearchableKind;
