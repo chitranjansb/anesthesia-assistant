@@ -131,10 +131,7 @@ explicitly not included** — see Known Limitations.
   scoring errors. The registry entry exists (`src/lib/calculator-registry.ts`) with
   `implemented: false` so it's visible as a known gap rather than hidden. (SOFA, its
   former stub-mate, is now implemented — see above.)
-- **The full "every commonly used anaesthesia drug" handbook.** The seed set covers
-  ~20 core drugs as a working example of the schema. Expanding this responsibly means
-  transcribing real ISA/product-insert data with a clinician reviewer, not generating
-  more entries from a language model — see the import pathway above.
+- **The full "every commonly used anaesthesia drug" handbook.** The bundled library now includes ~25 records: the original core seed set plus five additional DailyMed-backed records (etomidate, dexmedetomidine, ketamine, phenylephrine, and norepinephrine). The new records are still marked `needs-review`; expanding this responsibly means reconciling exact product labels with a clinician reviewer and local protocols, not treating source-backed imports as automatically verified — see the import pathway above.
 - **Full ISA/AHA-sourced crisis algorithms and protocols.** The bundled ones (including
   the new ICU set) follow widely-taught structure (e.g. ACLS-style arrest sequencing,
   MHAUS-style MH response, Surviving Sepsis Campaign-style Hour-1 bundle, DOPES vent
@@ -178,6 +175,7 @@ it into the UI — that's what catches a transposed coefficient before a residen
   field if you want to add it, ideally sourced from a licensed atlas or your own
   captured/anonymized clips rather than generated.
 - **POSSUM** remains an intentional stub (see above) pending a verified source import.
-- The full "every commonly used anaesthesia drug" handbook (currently ~20 core drugs)
-  and full ISA/AHA-sourced (rather than seeded) protocols/crisis algorithms are still
-  the biggest remaining gaps for real clinical use — see the import pathway above.
+- The full "every commonly used anaesthesia drug" handbook (currently ~25 core records,
+  including five DailyMed-backed records still awaiting clinician review) and full
+  ISA/AHA-sourced (rather than seeded) protocols/crisis algorithms are still the biggest
+  remaining gaps for real clinical use — see the import pathway above.

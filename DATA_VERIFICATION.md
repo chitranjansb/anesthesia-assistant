@@ -7,8 +7,8 @@ current ISA guideline documents, product inserts, or your institution's protocol
 
 ## What this means concretely
 
-- Every drug, protocol, crisis-algorithm, and checklist record has a `verificationStatus`
-  field, shown as a badge in the UI:
+- Every drug, protocol, crisis-algorithm, and checklist record has a `verificationStatus` field, shown as a badge in the UI:
+  - Five additional drug records (etomidate, dexmedetomidine, ketamine, phenylephrine, and norepinephrine) are backed by current public DailyMed label pages and include direct source URLs and label revision dates. They remain **Imported — needs review** until a qualified clinician reconciles each record against the exact stocked product, current institutional policy, and local concentration/preparation standards.
   - 🟥 **Unverified seed data — do not use clinically** (`unverified-ai-seed`): most of
     the bundled content. Treat exactly like an unreviewed first draft.
   - 🟨 **Imported — needs review** (`needs-review`): used for the WHO Surgical Safety
@@ -39,6 +39,8 @@ current ISA guideline documents, product inserts, or your institution's protocol
    total dose, lipid emulsion bolus/infusion rates, defibrillation energies — must be
    confirmed against your actual cart cards and product inserts before they're trusted
    in an emergency.
+
+The current sourced bundle is intentionally conservative: it records label-specific concentrations and adult label directions but does not claim to replace local protocols or a clinician review. DailyMed contains multiple manufacturer labels for the same generic drug, so concentration, preparation, pediatric use, and compatibility must be checked against the exact product in hand.
 
 This isn't a formality. A wrong number in a drug-reference app is a different kind of
 mistake than a wrong number in a search engine result — it can look authoritative right

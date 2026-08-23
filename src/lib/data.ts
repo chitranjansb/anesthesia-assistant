@@ -1,4 +1,5 @@
 import drugsSeed from "@/data/drugs.json";
+import sourcedDrugsSeed from "@/data/sourced-drugs.json";
 import protocolsSeed from "@/data/protocols.json";
 import crisisSeed from "@/data/crisis-algorithms.json";
 import checklistsSeed from "@/data/checklists.json";
@@ -19,7 +20,7 @@ function mergeById<T extends { id: string }>(seed: T[], imported: T[]): T[] {
 }
 
 export async function getAllDrugs(): Promise<Drug[]> {
-  const seed = drugsSeed as Drug[];
+  const seed = [...(drugsSeed as Drug[]), ...(sourcedDrugsSeed as Drug[])];
   if (typeof window === "undefined") return seed;
   try {
     return mergeById(seed, await getImportedDrugs());

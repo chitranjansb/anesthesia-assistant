@@ -1,0 +1,280 @@
+[
+  {
+    "id": "etomidate",
+    "genericName": "Etomidate",
+    "brandExamplesIndia": ["Amidate", "Etomidate injection (generic)"],
+    "drugClass": "Intravenous general anaesthetic",
+    "classColor": "slate",
+    "mechanism": "A short-acting hypnotic general anaesthetic; the product label describes rapid anaesthesia without analgesic activity.",
+    "concentrations": ["2 mg/mL (AMIDATE label)"],
+    "preparation": "Clear, sterile, nonpyrogenic solution; inspect before use and discard unused portion.",
+    "dilution": "Administer by slow IV injection over 30–60 seconds; follow the product label and local protocol.",
+    "pharmacokinetics": {
+      "onset": "Usually within 1 minute",
+      "duration": "Usually 3–5 minutes at an average 0.3 mg/kg dose",
+      "halfLife": "About 75 minutes for the early plasma decline described in the label; terminal disposition is longer",
+      "metabolism": "Rapid hepatic hydrolysis",
+      "excretion": "Approximately 75% of the administered dose is excreted in urine during the first day, mainly as metabolite"
+    },
+    "doses": {
+      "adult": {
+        "label": "Induction of general anaesthesia",
+        "value": "0.2–0.6 mg/kg IV; usual induction dose 0.3 mg/kg, administered over 30–60 seconds",
+        "notes": "Individualize to the patient; geriatric patients may require reduced doses. The label does not support prolonged infusion because of cortisol/aldosterone suppression."
+      },
+      "geriatric": {
+        "label": "Older adults",
+        "value": "Reduced dose may be required",
+        "notes": "The label describes possible cardiac depression in elderly patients, particularly those with hypertension."
+      },
+      "maximum": {
+        "label": "Prolonged infusion",
+        "value": "Not intended for prolonged infusion",
+        "notes": "Transient suppression of cortisol and aldosterone has been reported for approximately 6–8 hours after an induction dose."
+      }
+    },
+    "pregnancyCategory": "unknown",
+    "pregnancy": "Adequate, well-controlled studies in pregnant women are lacking; weigh indication and local guidance.",
+    "lactation": "It is not known whether etomidate is excreted in human milk; use caution per label.",
+    "contraindications": ["Hypersensitivity to etomidate"],
+    "interactions": ["Fentanyl and other neuroactive drugs may alter etomidate dose requirements"],
+    "sideEffects": ["Pain on injection", "Myoclonus or other transient skeletal muscle movements", "Apnoea or hypoventilation", "Laryngospasm", "Nausea and vomiting", "Transient adrenal steroid suppression"],
+    "overdoseManagement": "Stop the drug and support a patent airway, oxygenation, ventilation, and circulation as clinically indicated.",
+    "monitoring": ["Blood pressure", "ECG", "SpO2", "Ventilation", "Clinical depth of anaesthesia"],
+    "quickTips": ["Etomidate has no analgesic activity.", "A transient fall in cortisol and aldosterone can follow an induction dose.", "Myoclonus and injection pain are common label-described adverse effects."],
+    "tags": ["induction", "hemodynamic-stability", "RSI", "general-anaesthesia"],
+    "source": {
+      "organization": "U.S. National Library of Medicine (DailyMed)",
+      "title": "AMIDATE (etomidate) injection, solution — official drug label",
+      "year": 2026,
+      "lastUpdated": "2026-05-20",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b7ed5bf8-ba75-44dc-8f81-96b4ad5766be",
+      "evidenceLevel": "Not graded"
+    },
+    "verificationStatus": "needs-review"
+  },
+  {
+    "id": "dexmedetomidine",
+    "genericName": "Dexmedetomidine",
+    "brandExamplesIndia": ["Precedex", "Dexmedetomidine injection (generic)"],
+    "drugClass": "Alpha-2 adrenergic agonist sedative",
+    "classColor": "sky",
+    "mechanism": "Alpha-2 adrenergic receptor agonist producing dose-dependent sedation and sympatholysis.",
+    "concentrations": ["100 mcg/mL concentrate for dilution", "4 mcg/mL ready-to-use presentations (product-specific)"],
+    "preparation": "The cited concentrate label directs dilution of 200 mcg/2 mL to a final 4 mcg/mL solution; ready-to-use products may not require further dilution.",
+    "dilution": "For the cited concentrate label: withdraw 2 mL and add to 48 mL of 0.9% sodium chloride to make 50 mL at 4 mcg/mL. Confirm the exact product presentation before preparation.",
+    "infusionPrep": "Product-specific: 200 mcg/2 mL concentrate diluted to 4 mcg/mL, or ready-to-use 4 mcg/mL bag/vial presentations.",
+    "pharmacokinetics": {
+      "onset": "Loading infusion is administered over 10 minutes; titrate to effect",
+      "duration": "Label indication limits continuous ICU infusion to no more than 24 hours",
+      "metabolism": "Hepatic metabolism; dose reduction should be considered in hepatic impairment",
+      "excretion": "Not captured here; consult the linked full label"
+    },
+    "doses": {
+      "adult": {
+        "label": "ICU sedation initiation",
+        "value": "1 mcg/kg IV over 10 minutes; a loading dose may not be required when converting from another sedative",
+        "notes": "Use a controlled infusion device and titrate to the desired clinical response."
+      },
+      "infusion": {
+        "label": "Adult maintenance infusion",
+        "value": "ICU sedation: 0.2–0.7 mcg/kg/hour. Procedural sedation: generally start 0.6 mcg/kg/hour and titrate within 0.2–1 mcg/kg/hour",
+        "notes": "Consider dose reduction in adults over 65 years and in hepatic impairment."
+      },
+      "geriatric": {
+        "label": "Older adults",
+        "value": "Dose reduction should be considered",
+        "notes": "The label provides alternative loading guidance for patients over 65 years."
+      },
+      "maximum": {
+        "label": "Duration",
+        "value": "Not indicated for infusions lasting longer than 24 hours",
+        "notes": "Longer exposure is associated with tolerance, tachyphylaxis, and increased adverse reactions."
+      }
+    },
+    "pregnancyCategory": "unknown",
+    "pregnancy": "Consult the full product label and local specialist guidance; this record does not summarize pregnancy dosing.",
+    "lactation": "Consult the full product label and local specialist guidance.",
+    "contraindications": [],
+    "interactions": ["Additive pharmacodynamic effects with anaesthetics, sedatives, hypnotics, opioids, vasodilators, or negative chronotropic drugs", "The cited concentrate label reports incompatibility with amphotericin B and diazepam through the same line"],
+    "sideEffects": ["Hypotension", "Bradycardia", "Sinus arrest", "Transient hypertension during loading", "Dry mouth", "Arousability with stimulation", "Hyperthermia or pyrexia"],
+    "overdoseManagement": "Reduce or stop the infusion and provide monitored supportive care; manage clinically significant bradycardia or hypotension according to local protocol.",
+    "monitoring": ["Continuous cardiorespiratory monitoring", "Blood pressure", "Heart rate and rhythm", "Sedation level", "Temperature"],
+    "quickTips": ["Do not treat arousability with stimulation alone as evidence of treatment failure.", "Avoid rapid IV bolus administration; the label associates it with bradycardia and sinus arrest.", "Confirm whether the stocked product is concentrate or ready-to-use before preparing an infusion."],
+    "tags": ["sedation", "ICU", "procedural-sedation", "awake-fiberoptic", "alpha-2"],
+    "source": {
+      "organization": "U.S. National Library of Medicine (DailyMed)",
+      "title": "DEXMEDETOMIDINE HCL injection — official drug label",
+      "year": 2025,
+      "lastUpdated": "2025-05-12",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=de6f01a2-9f2d-4c68-9c02-06643704acb1",
+      "evidenceLevel": "Not graded"
+    },
+    "verificationStatus": "needs-review"
+  },
+  {
+    "id": "ketamine",
+    "genericName": "Ketamine",
+    "brandExamplesIndia": ["Ketalar", "Ketamine hydrochloride injection (generic)"],
+    "drugClass": "Dissociative general anaesthetic (NMDA receptor antagonist)",
+    "classColor": "violet",
+    "mechanism": "The product label describes a dissociative general anaesthetic with analgesic and anaesthetic effects; its principal pharmacology is associated with NMDA receptor antagonism.",
+    "concentrations": ["10 mg/mL", "50 mg/mL", "100 mg/mL"],
+    "preparation": "Clear, colorless sterile solution. Inspect for particulate matter or discoloration before use.",
+    "dilution": "The 100 mg/mL concentration must be diluted before IV administration. The cited label permits sterile water, 0.9% sodium chloride, or 5% dextrose; use immediately after dilution.",
+    "infusionPrep": "For a 1 mg/mL maintenance solution, the cited label describes transferring 10 mL of 50 mg/mL or 5 mL of 100 mg/mL into 500 mL of 5% dextrose or 0.9% sodium chloride. Confirm local preparation policy.",
+    "rsi": {
+      "label": "IV induction",
+      "value": "1–4.5 mg/kg IV administered slowly over 60 seconds; average amount for 5–10 minutes of surgical anaesthesia is 2 mg/kg",
+      "notes": "Individualize and titrate; rapid administration may increase respiratory depression and the vasopressor response."
+    },
+    "pharmacokinetics": {
+      "onset": "Approximately 30 seconds after IV induction in the cited label",
+      "duration": "IM surgical anaesthesia commonly lasts 12–25 minutes after 9–13 mg/kg",
+      "metabolism": "Hepatic metabolism",
+      "excretion": "Renal excretion of metabolites"
+    },
+    "doses": {
+      "adult": {
+        "label": "Induction of anaesthesia",
+        "value": "IV 1–4.5 mg/kg slowly over 60 seconds; IM 6.5–13 mg/kg",
+        "notes": "Maintenance may use repeat increments of one-half to the full induction dose as needed; higher total dose prolongs recovery."
+      },
+      "infusion": {
+        "label": "Maintenance",
+        "value": "Slow microdrip infusion 0.1–0.5 mg/minute is described for adults induced with ketamine",
+        "notes": "Adjust to patient response and other anaesthetic agents."
+      },
+      "maximum": {
+        "label": "100 mg/mL product",
+        "value": "Do not administer intravenously without proper dilution",
+        "notes": "The label requires immediate use after dilution."
+      }
+    },
+    "pregnancyCategory": "unknown",
+    "pregnancy": "Available pregnancy data are limited; consult the full label and local guidance for obstetric use.",
+    "lactation": "Consult the full product label and local guidance.",
+    "contraindications": ["Patients for whom a significant elevation of blood pressure would be a serious hazard", "Known hypersensitivity to ketamine or an excipient"],
+    "interactions": ["Theophylline or aminophylline may lower the seizure threshold", "Sympathomimetics and vasopressin may enhance sympathomimetic effects", "Opioids, benzodiazepines, and other CNS depressants may produce profound sedation and respiratory depression"],
+    "sideEffects": ["Emergence reactions", "Increased blood pressure and pulse", "Respiratory depression or apnoea with rapid administration or overdosage", "Nausea and vomiting", "Laryngospasm or airway obstruction", "Hepatobiliary dysfunction with recurrent exposure"],
+    "overdoseManagement": "Maintain oxygenation and ventilation, continuously monitor vital signs, and provide supportive airway and circulatory care.",
+    "monitoring": ["Continuous vital-sign monitoring", "Blood pressure", "Heart rate and ECG", "SpO2 and ventilation", "Emergence and recovery behavior"],
+    "quickTips": ["Ketamine does not reliably suppress pharyngeal and laryngeal reflexes when used alone for airway procedures.", "Minimize unnecessary verbal, tactile, and visual stimulation during emergence.", "Check the concentration carefully; the 100 mg/mL product requires dilution before IV administration."],
+    "tags": ["induction", "analgesia", "dissociative", "RSI", "emergency", "procedural-sedation"],
+    "source": {
+      "organization": "U.S. National Library of Medicine (DailyMed)",
+      "title": "KETALAR (ketamine hydrochloride) injection — official drug label",
+      "year": 2026,
+      "lastUpdated": "2026-03-27",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=14e8f864-8b8a-4e7e-8439-e510d3107063",
+      "evidenceLevel": "Not graded"
+    },
+    "verificationStatus": "needs-review"
+  },
+  {
+    "id": "phenylephrine",
+    "genericName": "Phenylephrine",
+    "brandExamplesIndia": ["Phenylephrine injection (generic)"],
+    "drugClass": "Alpha-1 adrenergic agonist vasopressor",
+    "classColor": "rose",
+    "mechanism": "Alpha-1 adrenergic receptor agonist causing vasoconstriction and an increase in arterial blood pressure.",
+    "concentrations": ["80 mcg/mL ready-to-use product: 20 mg in 250 mL 0.9% sodium chloride (label-specific)"],
+    "preparation": "The cited DailyMed product is a ready-to-use single-dose IV bag and should not be diluted further. Other presentations may differ.",
+    "dilution": "Do not dilute the cited 80 mcg/mL ready-to-use product; confirm the stocked product label before administration.",
+    "infusionPrep": "Cited product: 20 mg in 250 mL 0.9% sodium chloride = 80 mcg/mL, ready to use.",
+    "pharmacokinetics": {
+      "onset": "Rapid after IV bolus",
+      "duration": "Pressor effect may persist up to 20 minutes after an IV bolus",
+      "halfLife": "Effective half-life approximately 5 minutes after infusion",
+      "metabolism": "Extensively metabolized, primarily by monoamine oxidase pathways",
+      "excretion": "Approximately 12% of the dose is excreted unchanged in urine in the cited label"
+    },
+    "doses": {
+      "adult": {
+        "label": "Perioperative hypotension bolus",
+        "value": "50–250 mcg IV bolus; frequently reported initial bolus 50 or 100 mcg",
+        "notes": "Correct intravascular volume depletion and acidosis as appropriate; titrate to a blood-pressure goal."
+      },
+      "infusion": {
+        "label": "Perioperative hypotension infusion",
+        "value": "0.5–1.4 mcg/kg/min IV continuous infusion, titrated to effect; do not exceed 200 mcg/min in the cited product label",
+        "notes": "This dosing is tied to the cited 80 mcg/mL ready-to-use product and must not be generalized to other concentrations."
+      }
+    },
+    "pregnancyCategory": "caution",
+    "pregnancy": "The cited label reports human data from caesarean-section studies without an established drug-associated risk of major birth defects or miscarriage; use local obstetric guidance.",
+    "lactation": "There are no data on presence in human milk in the cited label; weigh maternal need and potential infant effects.",
+    "contraindications": ["Hypersensitivity to phenylephrine or any product component"],
+    "interactions": ["Pressor effects may be increased by MAOIs, beta-blockers, alpha-2 agonists, steroids, tricyclic antidepressants, oxytocic drugs, and atropine", "Alpha-adrenergic blockers can antagonize phenylephrine"],
+    "sideEffects": ["Severe bradycardia", "Decreased cardiac output", "Hypertension", "Nausea and vomiting", "Headache", "Peripheral or visceral ischemia", "Extravasation-related tissue necrosis"],
+    "overdoseManagement": "Stop or reduce the pressor and manage severe hypertension, reflex bradycardia, and arrhythmia with monitored supportive care and local protocol.",
+    "monitoring": ["Blood pressure", "Heart rate and ECG", "Infusion site for free flow and extravasation", "Perfusion and urine output when prolonged therapy is used"],
+    "quickTips": ["Concentration is product-specific: the cited label is 80 mcg/mL ready to use.", "Reflex bradycardia and reduced cardiac output are label-described risks.", "Correct volume depletion and check the IV site frequently."],
+    "tags": ["vasopressor", "hypotension", "neuraxial", "general-anaesthesia", "infusion"],
+    "source": {
+      "organization": "U.S. National Library of Medicine (DailyMed)",
+      "title": "PHENYLEPHRINE HYDROCHLORIDE INJECTION, SOLUTION — official drug label",
+      "year": 2026,
+      "lastUpdated": "2026-03-31",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=71b8fb8a-e13a-246f-f7b4-aa912b9ccd54",
+      "evidenceLevel": "Not graded"
+    },
+    "verificationStatus": "needs-review"
+  },
+  {
+    "id": "norepinephrine",
+    "genericName": "Norepinephrine (Noradrenaline)",
+    "brandExamplesIndia": ["Levophed", "Norepinephrine bitartrate in sodium chloride injection"],
+    "drugClass": "Catecholamine vasopressor with alpha-adrenergic and beta-1 activity",
+    "classColor": "orange",
+    "mechanism": "Peripheral vasoconstrictor with alpha-adrenergic activity and an inotropic cardiac stimulant with beta-adrenergic activity.",
+    "concentrations": ["4 mg/250 mL = 16 mcg/mL", "8 mg/250 mL = 32 mcg/mL", "16 mg/250 mL = 64 mcg/mL", "32 mg/250 mL = 128 mcg/mL (cited ready-to-use product)"],
+    "preparation": "The cited DailyMed product is supplied as ready-to-use 250 mL single-dose bags. Concentrated vial products require dilution; do not interchange preparation instructions.",
+    "dilution": "Product-specific. The cited ready-to-use bags require no further dilution; concentrated vial labels may direct dilution in dextrose-containing solutions.",
+    "infusionPrep": "Cited ready-to-use presentations: 4, 8, 16, or 32 mg in 250 mL, equivalent to 16, 32, 64, or 128 mcg/mL of norepinephrine base.",
+    "pharmacokinetics": {
+      "onset": "Pressor response occurs rapidly and reaches steady state within approximately 5 minutes",
+      "duration": "Pressor action stops within approximately 1–2 minutes after infusion discontinuation",
+      "proteinBinding": "Approximately 25%",
+      "halfLife": "Mean half-life approximately 2.4 minutes",
+      "metabolism": "Metabolized by COMT and MAO in the liver and other tissues",
+      "excretion": "Metabolites are excreted primarily in urine"
+    },
+    "doses": {
+      "adult": {
+        "label": "Acute hypotension",
+        "value": "Initiate 8–12 mcg/min IV and titrate to the desired hemodynamic effect",
+        "notes": "Correct hypovolemia before initiation when possible; assess response and use the exact stocked concentration."
+      },
+      "infusion": {
+        "label": "Typical maintenance",
+        "value": "2–4 mcg/min IV is described as the typical maintenance dose in the cited label",
+        "notes": "Monitor blood pressure every 2 minutes until target effect, then every 5 minutes for the duration of infusion."
+      },
+      "maximum": {
+        "label": "Discontinuation",
+        "value": "Reduce the infusion gradually; avoid abrupt withdrawal",
+        "notes": "The label warns that sudden cessation can produce marked hypotension."
+      }
+    },
+    "pregnancyCategory": "caution",
+    "pregnancy": "Limited published data in pregnant women have not identified increased risk of major birth defects or miscarriage in the cited label; treat acute maternal hypotension according to specialist and institutional guidance.",
+    "lactation": "The cited label reports no data on presence in human milk; clinically relevant infant exposure is not expected based on short half-life and poor oral bioavailability.",
+    "contraindications": [],
+    "interactions": ["MAO inhibitors and tricyclic antidepressants may produce severe or prolonged hypertension", "Halogenated anaesthetics may increase risk of ventricular tachycardia or fibrillation", "Avoid contact with iron salts, alkalis, or oxidizing agents"],
+    "sideEffects": ["Hypertension", "Bradycardia", "Arrhythmias", "Peripheral and visceral ischemia", "Extravasation necrosis", "Anxiety and headache", "Pulmonary edema", "Sulfite-associated allergic-type reactions in susceptible patients"],
+    "overdoseManagement": "Stop the infusion until the patient stabilizes and provide monitored treatment for severe hypertension, reflex bradycardia, decreased cardiac output, and ischemic complications.",
+    "monitoring": ["Frequent blood pressure monitoring", "Continuous ECG in patients at arrhythmia risk", "Infusion site and distal perfusion", "Urine output and signs of tissue ischemia", "Volume status"],
+    "quickTips": ["Confirm whether the product is a ready-to-use bag or a concentrated vial.", "Use a large vein where possible and inspect the infusion site frequently.", "Correct hypovolemia and taper rather than abruptly stopping the infusion."],
+    "tags": ["vasopressor", "shock", "hypotension", "ICU", "infusion", "emergency"],
+    "source": {
+      "organization": "U.S. National Library of Medicine (DailyMed)",
+      "title": "NOREPINEPHRINE BITARTRATE IN SODIUM CHLORIDE injection — official drug label",
+      "year": 2026,
+      "lastUpdated": "2026-02-17",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ddbef60d-c20a-4ada-928f-e87074c08a54",
+      "evidenceLevel": "Not graded"
+    },
+    "verificationStatus": "needs-review"
+  }
+]
