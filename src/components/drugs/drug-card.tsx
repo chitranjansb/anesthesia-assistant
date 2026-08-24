@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import { Star, ChevronDown, Baby, HeartPulse, Droplets, Zap, GitCompareArrows, Pill } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -108,13 +109,25 @@ export function DrugCard({ drug, defaultOpen = false }: { drug: Drug; defaultOpe
             <GitCompareArrows className="h-4 w-4" />
           </Button>
           <Button variant="ghost" size="icon" onClick={handleFav} aria-label="Toggle favorite">
-            <Star className={cn("h-4 w-4", fav && "fill-primary text-primary")} />
+            <motion.span animate={fav ? { scale: [1, 1.3, 1] } : { scale: 1 }} transition={{ duration: 0.3 }}>
+              <Star className={cn("h-4 w-4", fav && "fill-primary text-primary")} />
+            </motion.span>
           </Button>
-          <ChevronDown className={cn("h-4 w-4 text-muted-foreground transition-transform", open && "rotate-180")} />
+          <motion.div animate={{ rotate: open ? 180 : 0 }} transition={{ type: "spring", bounce: 0, duration: 0.3 }}>
+            <ChevronDown className="h-4 w-4 text-muted-foreground" />
+          </motion.div>
         </div>
       </CardHeader>
 
+      <AnimatePresence initial={false}>
       {open && (
+        <motion.div
+          initial={{ height: 0, opacity: 0 }}
+          animate={{ height: "auto", opacity: 1 }}
+          exit={{ height: 0, opacity: 0 }}
+          transition={{ type: "spring", bounce: 0, duration: 0.35 }}
+          className="overflow-hidden"
+        >
         <CardContent className="space-y-5 border-t border-border/60 pt-5">
           <div className="flex flex-wrap gap-2">
             <Link href={`/compare?ids=${getCompare().concat(drug.id).join(",")}`} onClick={(e) => { const c = getCompare(); if (!c.includes(drug.id)) { setCompare(c.concat(drug.id)); } }}>
@@ -247,7 +260,9 @@ export function DrugCard({ drug, defaultOpen = false }: { drug: Drug; defaultOpe
 
           <SourceCitation source={drug.source} />
         </CardContent>
+        </motion.div>
       )}
+      </AnimatePresence>
     </Card>
   );
 }
