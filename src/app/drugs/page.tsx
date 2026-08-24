@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -63,20 +64,31 @@ export default function DrugsPage() {
       </div>
 
       <div className="flex flex-wrap gap-2">
-        <button onClick={() => setActiveTag(null)}>
+        <button onClick={() => setActiveTag(null)} className="press-feedback">
           <Badge variant={activeTag === null ? "default" : "outline"}>All</Badge>
         </button>
         {allTags.map((t) => (
-          <button key={t} onClick={() => setActiveTag(t === activeTag ? null : t)}>
+          <button key={t} onClick={() => setActiveTag(t === activeTag ? null : t)} className="press-feedback">
             <Badge variant={activeTag === t ? "default" : "outline"}>{t}</Badge>
           </button>
         ))}
       </div>
 
       <div className="space-y-3">
-        {filtered.map((d) => (
-          <DrugCard key={d.id} drug={d} defaultOpen={hash === d.id} />
-        ))}
+        <AnimatePresence initial={false}>
+          {filtered.map((d) => (
+            <motion.div
+              key={d.id}
+              layout
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ type: "spring", bounce: 0, duration: 0.25 }}
+            >
+              <DrugCard drug={d} defaultOpen={hash === d.id} />
+            </motion.div>
+          ))}
+        </AnimatePresence>
         {filtered.length === 0 && (
           <p className="text-sm text-muted-foreground py-12 text-center">No drugs match your search.</p>
         )}
