@@ -6,6 +6,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
 import { pediatricEttSizeMm, pediatricEttDepthCm, pediatricEttDepthByTubeSizeCm, LMA_SIZE_CHART } from "@/lib/calculators";
+import { useActiveCase } from "@/lib/active-case-context";
+import { useCaseAwareNum } from "@/lib/use-case-aware-num";
+import { CaseAwareLabel } from "@/components/shared/case-aware-label";
 
 function useNum(initial: number) {
   const [raw, setRaw] = React.useState(String(initial));
@@ -25,7 +28,8 @@ function ResultRow({ label, value, unit }: { label: string; value: number | stri
 }
 
 export function EttSizingCalculator() {
-  const age = useNum(4);
+  const { activeCase } = useActiveCase();
+  const age = useCaseAwareNum(4, activeCase?.ageYears);
   const [cuffed, setCuffed] = React.useState(false);
   const size = pediatricEttSizeMm(age.value, cuffed);
   const depthByAge = pediatricEttDepthCm(age.value);
@@ -40,7 +44,7 @@ export function EttSizingCalculator() {
       <CardContent className="space-y-4">
         <div className="grid grid-cols-2 gap-3 items-end">
           <div>
-            <Label>Age (years)</Label>
+            <CaseAwareLabel fromCase={age.fromCase} hasCaseValue={age.hasCaseValue} onSync={age.syncFromCase}>Age (years)</CaseAwareLabel>
             <Input type="number" step="0.5" value={age.raw} onChange={(e) => age.setRaw(e.target.value)} />
           </div>
           <div className="flex items-center gap-2 pb-2">

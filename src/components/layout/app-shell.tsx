@@ -27,6 +27,7 @@ import { Button } from "@/components/ui/button";
 import { SearchDialog } from "./search-dialog";
 import { InstallPrompt } from "./install-prompt";
 import { EmergencyButton } from "./emergency-button";
+import { ActiveCaseBar } from "./active-case-bar";
 
 const NAV_ITEMS = [
   { href: "/", label: "Dashboard", icon: LayoutDashboard },
@@ -113,7 +114,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <span className="sm:hidden">Search…</span>
             <kbd className="hidden md:inline ml-auto text-[10px] rounded border border-border px-1.5 py-0.5">⌘K</kbd>
           </button>
-          <div className="hidden items-center gap-2 rounded-full border border-emerald-500/20 bg-emerald-500/5 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-emerald-700 dark:text-emerald-300 lg:flex"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Ready</div>
+          <ActiveCaseBar />
           <Button
             variant="ghost"
             size="icon"

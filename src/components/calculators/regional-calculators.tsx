@@ -5,12 +5,16 @@ import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/com
 import { Label } from "@/components/ui/label";
 import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/components/ui/select";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import {
   localAnestheticMaxDoseMg,
   localAnestheticDoseFromVolumeMg,
   type LocalAnesthetic,
 } from "@/lib/calculators";
+import { useActiveCase } from "@/lib/active-case-context";
+import { useCaseAwareNum } from "@/lib/use-case-aware-num";
+import { CaseAwareLabel } from "@/components/shared/case-aware-label";
+import { SafetyBanner } from "@/components/shared/safety-banner";
+import { checkAgainstMax } from "@/lib/safety";
 
 function useNum(initial: number) {
   const [raw, setRaw] = React.useState(String(initial));
@@ -36,16 +40,16 @@ const LA_LABELS: Record<LocalAnesthetic, string> = {
 };
 
 export function LaMaxDoseCalculator() {
+  const { activeCase } = useActiveCase();
   const [drug, setDrug] = React.useState<LocalAnesthetic>("bupivacaine");
   const [withEpi, setWithEpi] = React.useState(false);
-  const weight = useNum(70);
+  const weight = useCaseAwareNum(70, activeCase?.weightKg);
   const volume = useNum(20);
   const [percent, setPercent] = React.useState(0.5);
 
   const maxDose = localAnestheticMaxDoseMg(drug, weight.value, withEpi);
   const plannedDose = localAnestheticDoseFromVolumeMg(volume.value, percent);
-  const overLimit = plannedDose > maxDose;
-  const pctOfMax = maxDose > 0 ? (plannedDose / maxDose) * 100 : 0;
+  const safety = checkAgainstMax({ calculated: plannedDose, max: maxDose, unit: "mg", label: "Planned dose" });
 
   return (
     <Card id="la-max-dose">
@@ -81,7 +85,10 @@ export function LaMaxDoseCalculator() {
               </SelectContent>
             </Select>
           </div>
-          <div><Label>Patient weight (kg)</Label><Input type="number" value={weight.raw} onChange={(e) => weight.setRaw(e.target.value)} /></div>
+          <div>
+            <CaseAwareLabel fromCase={weight.fromCase} hasCaseValue={weight.hasCaseValue} onSync={weight.syncFromCase}>Patient weight (kg)</CaseAwareLabel>
+            <Input type="number" value={weight.raw} onChange={(e) => weight.setRaw(e.target.value)} />
+          </div>
           <div>
             <Label>Concentration (%)</Label>
             <Input type="number" step="0.05" value={percent} onChange={(e) => setPercent(Number(e.target.value) || 0)} />
@@ -95,13 +102,7 @@ export function LaMaxDoseCalculator() {
         <ResultRow label="Maximum dose for this patient" value={maxDose.toFixed(0)} unit="mg" />
         <ResultRow label="Planned dose" value={plannedDose.toFixed(0)} unit="mg" />
 
-        <div className="flex items-center justify-between rounded-md bg-secondary/50 px-3 py-2">
-          <span className="text-sm text-muted-foreground">% of maximum</span>
-          <div className="flex items-center gap-2">
-            <span className="clinical-value text-sm font-semibold">{pctOfMax.toFixed(0)}%</span>
-            {overLimit && <Badge variant="critical">Exceeds max — recalculate before injecting</Badge>}
-          </div>
-        </div>
+        <SafetyBanner result={safety} />
       </CardContent>
     </Card>
   );

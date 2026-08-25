@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
-import { Stethoscope, Save, Trash2, Pill, ArrowRight } from "lucide-react";
+import { Stethoscope, Save, Trash2, Pill, ArrowRight, UserCheck, X } from "lucide-react";
 import { Card, CardHeader, CardTitle, CardContent, CardFooter } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,56 +11,76 @@ import { Badge } from "@/components/ui/badge";
 import { DisclaimerBanner } from "@/components/shared/disclaimer-banner";
 import { generateCasePlan } from "@/lib/case-engine";
 import { saveCase, getCases, deleteCase } from "@/lib/db";
+import { useActiveCase } from "@/lib/active-case-context";
+import { COMORBIDITY_OPTIONS, ASA_OPTIONS, COMMON_ALLERGIES } from "@/lib/case-options";
+import { describeActiveCase } from "@/lib/active-case";
 import type { CaseInput, CaseRecord, CasePlanRow, AsaStatus, Sex } from "@/lib/types";
 
-const COMORBIDITY_OPTIONS = [
-  "pregnancy", "renal-failure", "ckd", "hepatic-failure", "cirrhosis",
-  "copd", "asthma", "bronchospasm", "diabetes", "hypertension",
-  "cardiac", "obesity", "neck", "bleeding-disorder",
-];
-
-const ASA_OPTIONS: AsaStatus[] = ["I", "II", "III", "IV", "V", "VI", "E"];
-
 export default function CasePage() {
+  const { activeCase, ready, startCase, clearCase } = useActiveCase();
   const [age, setAge] = React.useState("");
   const [weight, setWeight] = React.useState("");
+  const [height, setHeight] = React.useState("");
   const [sex, setSex] = React.useState<Sex>("male");
   const [asa, setAsa] = React.useState<AsaStatus>("II");
   const [surgery, setSurgery] = React.useState("");
   const [comorbidities, setComorbidities] = React.useState<string[]>([]);
+  const [allergies, setAllergies] = React.useState<string[]>([]);
   const [plan, setPlan] = React.useState<CasePlanRow[] | null>(null);
   const [savedCases, setSavedCases] = React.useState<CaseRecord[]>([]);
   const [label, setLabel] = React.useState("");
+  const prefilledRef = React.useRef(false);
 
   React.useEffect(() => { getCases().then(setSavedCases); }, []);
+
+  // Prefill the form once from the active case (if one exists) — only once,
+  // so it never fights with what the clinician is actively typing here.
+  React.useEffect(() => {
+    if (!ready || prefilledRef.current || !activeCase) return;
+    prefilledRef.current = true;
+    setAge(String(activeCase.ageYears || ""));
+    setWeight(String(activeCase.weightKg || ""));
+    setHeight(activeCase.heightCm ? String(activeCase.heightCm) : "");
+    setSex(activeCase.sex);
+    setAsa(activeCase.asa);
+    setSurgery(activeCase.surgery ?? "");
+    setComorbidities(activeCase.comorbidities);
+    setAllergies(activeCase.allergies ?? []);
+    setLabel(activeCase.label ?? "");
+  }, [ready, activeCase]);
 
   function toggleComorbidity(c: string) {
     setComorbidities((prev) => (prev.includes(c) ? prev.filter((x) => x !== c) : [...prev, c]));
   }
 
-  function build(): CasePlanRow[] {
-    const input: CaseInput = {
+  function toggleAllergy(a: string) {
+    setAllergies((prev) => (prev.includes(a) ? prev.filter((x) => x !== a) : [...prev, a]));
+  }
+
+  function buildInput(): CaseInput {
+    return {
       ageYears: parseFloat(age) || 0,
       weightKg: parseFloat(weight) || 0,
+      heightCm: height ? parseFloat(height) || undefined : undefined,
       sex,
       asa,
       surgery,
       comorbidities,
+      allergies,
     };
-    return generateCasePlan(input);
   }
 
   function handleGenerate() {
-    setPlan(build());
+    setPlan(generateCasePlan(buildInput()));
+  }
+
+  function handleSetActive() {
+    startCase(buildInput(), label.trim() || undefined);
   }
 
   async function handleSave() {
     if (!plan) return;
-    const input: CaseInput = {
-      ageYears: parseFloat(age) || 0,
-      weightKg: parseFloat(weight) || 0,
-      sex, asa, surgery, comorbidities,
-    };
+    const input = buildInput();
     const rec: CaseRecord = {
       id: `case-${Date.now()}`,
       input,
@@ -88,6 +108,17 @@ export default function CasePage() {
 
       <DisclaimerBanner compact />
 
+      {ready && activeCase && (
+        <div className="flex items-center gap-3 rounded-lg border border-primary/30 bg-primary/5 px-4 py-3">
+          <UserCheck className="h-4 w-4 text-primary shrink-0" />
+          <p className="text-sm flex-1 min-w-0">
+            <span className="font-semibold">Active case:</span> {describeActiveCase(activeCase)}
+            <span className="text-muted-foreground"> — used to prefill weight/height/age across calculators.</span>
+          </p>
+          <Button variant="ghost" size="sm" onClick={clearCase} className="gap-1 shrink-0"><X className="h-3.5 w-3.5" /> Clear</Button>
+        </div>
+      )}
+
       <Card>
         <CardHeader><CardTitle>Patient</CardTitle></CardHeader>
         <CardContent className="space-y-4">
@@ -99,6 +130,10 @@ export default function CasePage() {
             <div>
               <Label className="text-xs">Weight (kg)</Label>
               <Input type="number" value={weight} onChange={(e) => setWeight(e.target.value)} placeholder="70" />
+            </div>
+            <div>
+              <Label className="text-xs">Height (cm)</Label>
+              <Input type="number" value={height} onChange={(e) => setHeight(e.target.value)} placeholder="170" />
             </div>
             <div>
               <Label className="text-xs">Sex</Label>
@@ -131,11 +166,27 @@ export default function CasePage() {
             </div>
           </div>
 
+          <div>
+            <Label className="text-xs mb-1.5 block">Allergies</Label>
+            <div className="flex flex-wrap gap-1.5">
+              {COMMON_ALLERGIES.map((a) => (
+                <button key={a} onClick={() => toggleAllergy(a)}>
+                  <Badge variant={allergies.includes(a) ? "critical" : "outline"} className="capitalize cursor-pointer">{a}</Badge>
+                </button>
+              ))}
+            </div>
+          </div>
+
           <div className="flex flex-wrap items-center gap-2">
             <Input value={label} onChange={(e) => setLabel(e.target.value)} placeholder="Label (optional)" className="max-w-xs" />
+            <Button onClick={handleSetActive} variant="secondary" className="gap-1.5"><UserCheck className="h-4 w-4" /> Set as active case</Button>
             <Button onClick={handleGenerate} className="gap-1.5"><ArrowRight className="h-4 w-4" /> Generate plan</Button>
             {plan && <Button variant="outline" onClick={handleSave} className="gap-1.5"><Save className="h-4 w-4" /> Save case</Button>}
           </div>
+          <p className="text-xs text-muted-foreground">
+            &ldquo;Set as active case&rdquo; makes this patient&apos;s weight, height, age, and sex available to prefill calculators
+            throughout the app — nothing is sent anywhere, and every field stays editable.
+          </p>
         </CardContent>
       </Card>
 

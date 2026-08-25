@@ -16,6 +16,9 @@ import {
   type Sex,
 } from "@/lib/calculators";
 import { useLogRecent } from "@/lib/use-log-recent";
+import { useActiveCase } from "@/lib/active-case-context";
+import { useCaseAwareNum } from "@/lib/use-case-aware-num";
+import { CaseAwareLabel } from "@/components/shared/case-aware-label";
 
 function useNum(initial: number) {
   const [raw, setRaw] = React.useState(String(initial));
@@ -36,9 +39,10 @@ function ResultRow({ label, value, unit }: { label: string; value: number | stri
 
 export function BmiIbwCalculator() {
   useLogRecent("calculator", "bmi-ibw-lbw-abw");
-  const weight = useNum(70);
-  const height = useNum(170);
-  const [sex, setSex] = React.useState<Sex>("male");
+  const { activeCase } = useActiveCase();
+  const weight = useCaseAwareNum(70, activeCase?.weightKg);
+  const height = useCaseAwareNum(170, activeCase?.heightCm);
+  const [sex, setSex] = React.useState<Sex>(activeCase?.sex ?? "male");
 
   const bmiVal = bmi(weight.value, height.value);
   const ibw = idealBodyWeight(height.value, sex);
@@ -54,11 +58,11 @@ export function BmiIbwCalculator() {
       <CardContent className="space-y-4">
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <Label>Weight (kg)</Label>
+            <CaseAwareLabel fromCase={weight.fromCase} hasCaseValue={weight.hasCaseValue} onSync={weight.syncFromCase}>Weight (kg)</CaseAwareLabel>
             <Input type="number" value={weight.raw} onChange={(e) => weight.setRaw(e.target.value)} />
           </div>
           <div>
-            <Label>Height (cm)</Label>
+            <CaseAwareLabel fromCase={height.fromCase} hasCaseValue={height.hasCaseValue} onSync={height.syncFromCase}>Height (cm)</CaseAwareLabel>
             <Input type="number" value={height.raw} onChange={(e) => height.setRaw(e.target.value)} />
           </div>
         </div>
@@ -85,8 +89,9 @@ export function BmiIbwCalculator() {
 
 export function WeightDoseCalculator() {
   useLogRecent("calculator", "weight-dose");
+  const { activeCase } = useActiveCase();
   const dosePerKg = useNum(1);
-  const weight = useNum(70);
+  const weight = useCaseAwareNum(70, activeCase?.weightKg);
   const result = weightBasedDoseMg(dosePerKg.value, weight.value);
 
   return (
@@ -102,7 +107,7 @@ export function WeightDoseCalculator() {
             <Input type="number" value={dosePerKg.raw} onChange={(e) => dosePerKg.setRaw(e.target.value)} />
           </div>
           <div>
-            <Label>Weight (kg)</Label>
+            <CaseAwareLabel fromCase={weight.fromCase} hasCaseValue={weight.hasCaseValue} onSync={weight.syncFromCase}>Weight (kg)</CaseAwareLabel>
             <Input type="number" value={weight.raw} onChange={(e) => weight.setRaw(e.target.value)} />
           </div>
         </div>
@@ -114,9 +119,10 @@ export function WeightDoseCalculator() {
 
 export function InfusionRateCalculator() {
   useLogRecent("calculator", "infusion-rate");
+  const { activeCase } = useActiveCase();
   const [mode, setMode] = React.useState<"mcgKgMin" | "mgKgHr">("mcgKgMin");
   const dose = useNum(0.1);
-  const weight = useNum(70);
+  const weight = useCaseAwareNum(70, activeCase?.weightKg);
   const concentration = useNum(16);
 
   const rate =
@@ -147,7 +153,7 @@ export function InfusionRateCalculator() {
             <Input type="number" step="0.01" value={dose.raw} onChange={(e) => dose.setRaw(e.target.value)} />
           </div>
           <div>
-            <Label>Weight (kg)</Label>
+            <CaseAwareLabel fromCase={weight.fromCase} hasCaseValue={weight.hasCaseValue} onSync={weight.syncFromCase}>Weight (kg)</CaseAwareLabel>
             <Input type="number" value={weight.raw} onChange={(e) => weight.setRaw(e.target.value)} />
           </div>
           <div>

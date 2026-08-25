@@ -13,6 +13,9 @@ import {
   allowableBloodLossMl,
   EBV_ML_PER_KG,
 } from "@/lib/calculators";
+import { useActiveCase } from "@/lib/active-case-context";
+import { useCaseAwareNum } from "@/lib/use-case-aware-num";
+import { CaseAwareLabel } from "@/components/shared/case-aware-label";
 
 function useNum(initial: number) {
   const [raw, setRaw] = React.useState(String(initial));
@@ -32,7 +35,8 @@ function ResultRow({ label, value, unit }: { label: string; value: number | stri
 }
 
 export function MaintenanceFluidsCalculator() {
-  const weight = useNum(25);
+  const { activeCase } = useActiveCase();
+  const weight = useCaseAwareNum(25, activeCase?.weightKg);
   const rate = maintenanceFluidRateMlPerHr(weight.value);
 
   return (
@@ -43,7 +47,7 @@ export function MaintenanceFluidsCalculator() {
       </CardHeader>
       <CardContent className="space-y-4">
         <div>
-          <Label>Weight (kg)</Label>
+          <CaseAwareLabel fromCase={weight.fromCase} hasCaseValue={weight.hasCaseValue} onSync={weight.syncFromCase}>Weight (kg)</CaseAwareLabel>
           <Input type="number" value={weight.raw} onChange={(e) => weight.setRaw(e.target.value)} />
         </div>
         <ResultRow label="Maintenance rate" value={rate} unit="mL/hr" />
@@ -53,7 +57,8 @@ export function MaintenanceFluidsCalculator() {
 }
 
 export function NpoDeficitCalculator() {
-  const weight = useNum(25);
+  const { activeCase } = useActiveCase();
+  const weight = useCaseAwareNum(25, activeCase?.weightKg);
   const hours = useNum(8);
   const deficit = npoFluidDeficitMl(weight.value, hours.value);
 
@@ -66,7 +71,7 @@ export function NpoDeficitCalculator() {
       <CardContent className="space-y-4">
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <Label>Weight (kg)</Label>
+            <CaseAwareLabel fromCase={weight.fromCase} hasCaseValue={weight.hasCaseValue} onSync={weight.syncFromCase}>Weight (kg)</CaseAwareLabel>
             <Input type="number" value={weight.raw} onChange={(e) => weight.setRaw(e.target.value)} />
           </div>
           <div>
@@ -85,7 +90,8 @@ export function NpoDeficitCalculator() {
 }
 
 export function ParklandCalculator() {
-  const weight = useNum(70);
+  const { activeCase } = useActiveCase();
+  const weight = useCaseAwareNum(70, activeCase?.weightKg);
   const tbsa = useNum(20);
   const result = parklandFormula(weight.value, tbsa.value);
 
@@ -98,7 +104,7 @@ export function ParklandCalculator() {
       <CardContent className="space-y-4">
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <Label>Weight (kg)</Label>
+            <CaseAwareLabel fromCase={weight.fromCase} hasCaseValue={weight.hasCaseValue} onSync={weight.syncFromCase}>Weight (kg)</CaseAwareLabel>
             <Input type="number" value={weight.raw} onChange={(e) => weight.setRaw(e.target.value)} />
           </div>
           <div>
@@ -120,8 +126,11 @@ export function ParklandCalculator() {
 }
 
 export function BloodLossCalculator() {
-  const weight = useNum(70);
-  const [category, setCategory] = React.useState<keyof typeof EBV_ML_PER_KG>("adultMale");
+  const { activeCase } = useActiveCase();
+  const weight = useCaseAwareNum(70, activeCase?.weightKg);
+  const [category, setCategory] = React.useState<keyof typeof EBV_ML_PER_KG>(
+    activeCase?.sex === "female" ? "adultFemale" : "adultMale"
+  );
   const hctInitial = useNum(40);
   const hctTarget = useNum(27);
 
@@ -137,7 +146,7 @@ export function BloodLossCalculator() {
       <CardContent className="space-y-4">
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <Label>Weight (kg)</Label>
+            <CaseAwareLabel fromCase={weight.fromCase} hasCaseValue={weight.hasCaseValue} onSync={weight.syncFromCase}>Weight (kg)</CaseAwareLabel>
             <Input type="number" value={weight.raw} onChange={(e) => weight.setRaw(e.target.value)} />
           </div>
           <div>

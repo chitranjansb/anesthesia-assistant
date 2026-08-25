@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { AppShell } from "@/components/layout/app-shell";
 import { PwaRegister } from "@/components/layout/pwa-register";
+import { ActiveCaseProvider } from "@/lib/active-case-context";
 
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" });
 const plexSans = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans", display: "swap" });
@@ -36,8 +37,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" suppressHydrationWarning>
       <body className={`${spaceGrotesk.variable} ${plexSans.variable} ${plexMono.variable}`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <AppShell>{children}</AppShell>
-          <PwaRegister />
+          <ActiveCaseProvider>
+            <AppShell>{children}</AppShell>
+            <PwaRegister />
+          </ActiveCaseProvider>
         </ThemeProvider>
       </body>
     </html>

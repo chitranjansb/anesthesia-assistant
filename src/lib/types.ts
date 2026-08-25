@@ -199,10 +199,24 @@ export type AsaStatus = "I" | "II" | "III" | "IV" | "V" | "VI" | "E";
 export interface CaseInput {
   ageYears: number;
   weightKg: number;
+  heightCm?: number;
   sex: Sex;
   asa: AsaStatus;
   surgery?: string;
   comorbidities: string[]; // e.g. "renal-failure", "ckd", "pregnancy", "copd"
+  allergies?: string[];
+}
+
+// -------- Active Case (current-patient context shared across the app) --------
+//
+// Distinct from CaseRecord (a saved snapshot in the case history list):
+// this is the single "who am I looking after right now" pointer that
+// calculators and other pages can read from so weight/height/age/sex
+// don't need to be re-typed on every screen. Persisted client-side only
+// (localStorage) — never sent anywhere, cleared any time via the UI.
+export interface ActiveCase extends CaseInput {
+  startedAt: number;
+  label?: string;
 }
 
 // A generated plan row returned by the case engine. `rationale` is short and
