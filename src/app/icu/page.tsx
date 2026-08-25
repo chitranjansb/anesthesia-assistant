@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { motion } from "framer-motion";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import { Card, CardHeader, CardTitle, CardDescription, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -71,12 +72,17 @@ export default function IcuPage() {
 
   if (activeAlgorithm) {
     return (
-      <div className="space-y-4">
-        <button onClick={() => setActiveCrisis(null)} className="text-sm text-muted-foreground hover:text-foreground">
+      <motion.div
+        initial={{ opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ type: "spring", bounce: 0, duration: 0.3 }}
+        className="space-y-4"
+      >
+        <button onClick={() => setActiveCrisis(null)} className="text-sm text-muted-foreground hover:text-foreground press-feedback">
           ← Back to ICU
         </button>
         <AlgorithmStepper algorithm={activeAlgorithm} />
-      </div>
+      </motion.div>
     );
   }
 
@@ -102,7 +108,7 @@ export default function IcuPage() {
 
         <TabsContent value="ventilation" className="space-y-4">
           {(byId(VENT_CRISIS_IDS, crisis) as CrisisAlgorithm[]).map((c) => (
-            <Card key={c.id} className="cursor-pointer border-critical/20 hover:border-critical/50 transition-colors" onClick={() => setActiveCrisis(c.id)}>
+            <Card key={c.id} className="cursor-pointer press-feedback border-critical/20 hover:border-critical/50 transition-colors" onClick={() => setActiveCrisis(c.id)}>
               <CardHeader className="flex-row items-center justify-between space-y-0">
                 <div>
                   <CardTitle className="text-base">{c.title}</CardTitle>
@@ -142,7 +148,7 @@ export default function IcuPage() {
 
         <TabsContent value="sepsis" className="space-y-4">
           {(byId(SEPSIS_CRISIS_IDS, crisis) as CrisisAlgorithm[]).map((c) => (
-            <Card key={c.id} className="cursor-pointer border-critical/20 hover:border-critical/50 transition-colors" onClick={() => setActiveCrisis(c.id)}>
+            <Card key={c.id} className="cursor-pointer press-feedback border-critical/20 hover:border-critical/50 transition-colors" onClick={() => setActiveCrisis(c.id)}>
               <CardHeader className="flex-row items-center justify-between space-y-0">
                 <div>
                   <CardTitle className="text-base">{c.title}</CardTitle>

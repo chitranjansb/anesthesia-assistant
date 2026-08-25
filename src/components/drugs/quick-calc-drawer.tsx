@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { motion } from "framer-motion";
 import { Calculator, X } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
@@ -66,11 +67,27 @@ export function QuickCalcDrawer({ className }: { className?: string }) {
           <div className="grid grid-cols-2 gap-3 rounded-md bg-secondary/50 p-3 text-sm">
             <div>
               <p className="text-[11px] uppercase text-muted-foreground">IBW (Devine)</p>
-              <p className="clinical-value font-semibold">{h > 0 ? ibw.toFixed(1) : "—"} kg</p>
+              <motion.p
+                key={ibw.toFixed(1)}
+                initial={{ opacity: 0.4 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.2 }}
+                className="clinical-value font-semibold"
+              >
+                {h > 0 ? ibw.toFixed(1) : "—"} kg
+              </motion.p>
             </div>
             <div>
               <p className="text-[11px] uppercase text-muted-foreground">LBW (Boer)</p>
-              <p className="clinical-value font-semibold">{h > 0 && w > 0 ? lbw.toFixed(1) : "—"} kg</p>
+              <motion.p
+                key={lbw.toFixed(1)}
+                initial={{ opacity: 0.4 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.2 }}
+                className="clinical-value font-semibold"
+              >
+                {h > 0 && w > 0 ? lbw.toFixed(1) : "—"} kg
+              </motion.p>
             </div>
           </div>
 
@@ -86,7 +103,15 @@ export function QuickCalcDrawer({ className }: { className?: string }) {
             <div className="col-span-1 flex items-end">
               <div className="rounded-md bg-primary/10 px-3 py-2 w-full">
                 <p className="text-[11px] uppercase text-muted-foreground">→ mL/hr</p>
-                <p className="clinical-value font-semibold">{mlPerHr > 0 ? mlPerHr.toFixed(1) : "—"}</p>
+                <motion.p
+                  key={mlPerHr.toFixed(1)}
+                  initial={{ opacity: 0.4 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.2 }}
+                  className="clinical-value font-semibold"
+                >
+                  {mlPerHr > 0 ? mlPerHr.toFixed(1) : "—"}
+                </motion.p>
               </div>
             </div>
           </div>
