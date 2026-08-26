@@ -11,6 +11,7 @@ import { VerificationBadge } from "@/components/shared/verification-badge";
 import { SourceCitation } from "@/components/shared/source-citation";
 import { DrugClassBadge } from "@/components/shared/drug-class-badge";
 import { QuickCalcDrawer } from "./quick-calc-drawer";
+import { DoseCheckDialog } from "./dose-check-dialog";
 import { toggleFavorite, isFavorite, addRecent } from "@/lib/db";
 import { useLogRecent } from "@/lib/use-log-recent";
 import type { Drug } from "@/lib/types";
@@ -136,6 +137,7 @@ export function DrugCard({ drug, defaultOpen = false }: { drug: Drug; defaultOpe
               </Button>
             </Link>
             <QuickCalcDrawer />
+            <DoseCheckDialog drugName={drug.genericName} />
           </div>
 
           <div>

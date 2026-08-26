@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { DisclaimerBanner } from "@/components/shared/disclaimer-banner";
+import { AuditTrailPanel } from "@/components/shared/audit-trail-panel";
 import { generateCasePlan } from "@/lib/case-engine";
 import { saveCase, getCases, deleteCase } from "@/lib/db";
 import { useActiveCase } from "@/lib/active-case-context";
@@ -216,6 +217,8 @@ export default function CasePage() {
           </CardContent>
         </Card>
       )}
+
+      <AuditTrailPanel />
 
       {savedCases.length > 0 && (
         <section className="space-y-3">

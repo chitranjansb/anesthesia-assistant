@@ -261,3 +261,23 @@ export interface CalculatorHistoryRecord {
   result: Record<string, number | string>;
   createdAt: number;
 }
+
+// -------- Case audit trail (Safety Engine, master prompt §7 / §26) --------
+//
+// A local-only, append-style log of dose checks performed against the
+// active case. Exists for case reproducibility and clinician self-review —
+// NOT surveillance/analytics. Never leaves the device.
+export type AuditAction = "dose-check";
+
+export interface AuditEntry {
+  id: string;
+  timestamp: number;
+  action: AuditAction;
+  drugName: string;
+  route: string;
+  scenario?: string;
+  plannedMg: number;
+  patientWeightKg: number;
+  severity: "ok" | "caution" | "critical";
+  message: string;
+}

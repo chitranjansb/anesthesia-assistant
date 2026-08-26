@@ -10,10 +10,11 @@ import type {
   RegionalBlock,
   CaseRecord,
   SearchableKind,
+  AuditEntry,
 } from "./types";
 
 const DB_NAME = "ara-db"; // Anesthesia Resident Assistant
-const DB_VERSION = 3;
+const DB_VERSION = 4;
 
 interface AraDB extends DBSchema {
   favorites: { key: string; value: FavoriteRecord };
@@ -31,6 +32,8 @@ interface AraDB extends DBSchema {
   cases: { key: string; value: CaseRecord; indexes: { "by-created": number } };
   // Recently viewed drugs / calculators for the OT dashboard.
   recent: { key: string; value: { id: string; kind: SearchableKind; refId: string; createdAt: number }; indexes: { "by-time": number } };
+  // Safety Engine dose-check log (local-only case audit trail).
+  auditTrail: { key: string; value: AuditEntry; indexes: { "by-time": number } };
 }
 
 let dbPromise: Promise<IDBPDatabase<AraDB>> | null = null;
@@ -74,6 +77,10 @@ export function getDb() {
         if (!db.objectStoreNames.contains("recent")) {
           const store = db.createObjectStore("recent", { keyPath: "id" });
           store.createIndex("by-time", "createdAt");
+        }
+        if (!db.objectStoreNames.contains("auditTrail")) {
+          const store = db.createObjectStore("auditTrail", { keyPath: "id" });
+          store.createIndex("by-time", "timestamp");
         }
       },
     });
@@ -204,4 +211,22 @@ export async function getRecent(): Promise<Array<{ kind: SearchableKind; refId: 
   const db = await getDb();
   const all = await db.getAllFromIndex("recent", "by-time");
   return all.sort((a, b) => b.createdAt - a.createdAt).slice(0, 12);
+}
+
+// -------- Case audit trail (Safety Engine) --------
+
+export async function addAuditEntry(entry: AuditEntry) {
+  const db = await getDb();
+  await db.put("auditTrail", entry);
+}
+
+export async function getAuditTrail(limit = 50): Promise<AuditEntry[]> {
+  const db = await getDb();
+  const all = await db.getAllFromIndex("auditTrail", "by-time");
+  return all.sort((a, b) => b.timestamp - a.timestamp).slice(0, limit);
+}
+
+export async function clearAuditTrail() {
+  const db = await getDb();
+  await db.clear("auditTrail");
 }
